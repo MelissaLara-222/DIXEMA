@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
+import { getAppUrl, getMercadoPagoOrderClient } from "@/lib/mercadopago";
 import { getSession } from "@/lib/session";
 
 const RFC_PATTERN = /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/;
@@ -87,7 +88,12 @@ export type CheckoutData = {
 };
 
 export type CheckoutResult =
-  | { success: true; orderId: string; orderNumber: string }
+  | {
+      success: true;
+      orderId: string;
+      orderNumber: string;
+      checkoutUrl: string;
+    }
   | { success: false; error: string };
 
 export type CheckoutRequest = {
@@ -135,7 +141,7 @@ async function getBuyer() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    select: { id: true, role: true, companyId: true },
+    select: { id: true, email: true, role: true, companyId: true },
   });
   if (!user || user.role !== "BUYER") redirect("/login_usuario");
   return user;
@@ -413,9 +419,96 @@ export async function crearPedido(
       success: true as const,
       orderId: order.id,
       orderNumber: order.orderNumber,
+      email: buyer.email,
+      totalAmount: totals.totalAmount,
+      shippingCost: totals.shippingCost,
+      taxAmount: totals.taxAmount,
+      items: lines.map((line) => ({
+        title: line.title,
+        quantity: line.quantity,
+        unitPrice: line.unitPrice,
+      })),
     };
   });
 
-  if (result.success) revalidatePath("/forma_de_pago");
-  return result;
+  if (!result.success) return result;
+
+  try {
+    const appUrl = getAppUrl();
+    const resultUrl = new URL(
+      `/pedido/${result.orderId}/resultado`,
+      appUrl,
+    ).toString();
+    const orderItems = result.items.map((item) => ({
+      title: item.title,
+      quantity: item.quantity,
+      unit_price: item.unitPrice.toFixed(2),
+    }));
+    if (result.shippingCost > 0) {
+      orderItems.push({
+        title: "Envío",
+        quantity: 1,
+        unit_price: result.shippingCost.toFixed(2),
+      });
+    }
+    if (result.taxAmount > 0) {
+      orderItems.push({
+        title: "IVA",
+        quantity: 1,
+        unit_price: result.taxAmount.toFixed(2),
+      });
+    }
+
+    const mercadoPagoOrder = await getMercadoPagoOrderClient().create({
+      body: {
+        type: "online",
+        processing_mode: "manual",
+        capture_mode: "automatic_async",
+        total_amount: result.totalAmount.toFixed(2),
+        external_reference: result.orderNumber,
+        description: `Pedido ${result.orderNumber}`,
+        payer: { email: result.email },
+        items: orderItems,
+        config: {
+          online: {
+            success_url: resultUrl,
+            failure_url: resultUrl,
+            pending_url: resultUrl,
+            auto_return: "approved",
+            callback_url: new URL(
+              "/api/webhooks/mercadopago",
+              appUrl,
+            ).toString(),
+          },
+        },
+      },
+      requestOptions: { idempotencyKey: result.orderId },
+    });
+
+    if (!mercadoPagoOrder.id || !mercadoPagoOrder.checkout_url) {
+      throw new Error(
+        "Mercado Pago no devolvió el identificador y la URL de checkout.",
+      );
+    }
+
+    await prisma.order.update({
+      where: { id: result.orderId },
+      data: { mpOrderId: mercadoPagoOrder.id },
+    });
+
+    revalidatePath("/forma_de_pago");
+    return {
+      success: true as const,
+      orderId: result.orderId,
+      orderNumber: result.orderNumber,
+      checkoutUrl: mercadoPagoOrder.checkout_url,
+    };
+  } catch (error) {
+    console.error("No se pudo crear la order en Mercado Pago:", error);
+    return {
+      success: false,
+      error:
+        "No se pudo iniciar el pago en Mercado Pago. El pedido quedó pendiente; contacta soporte antes de volver a intentarlo.",
+    };
+  }
 }

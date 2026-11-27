@@ -1,0 +1,72 @@
+import { notFound, redirect } from "next/navigation";
+import { getSession } from "@/lib/session";
+import prisma from "@/lib/prisma";
+import ResultRefresh from "./result-refresh";
+import styles from "./resultado.module.css";
+
+export default async function ResultadoPedidoPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const session = await getSession();
+  if (!session || session.role !== "BUYER") redirect("/login_usuario");
+
+  const order = await prisma.order.findFirst({
+    where: { id, buyerId: session.userId },
+    select: {
+      orderNumber: true,
+      status: true,
+      mpPaymentStatus: true,
+    },
+  });
+  if (!order) notFound();
+
+  const result =
+    order.status === "PAYMENT_CONFIRMED" ||
+    order.status === "PROCESSING" ||
+    order.status === "SHIPPED" ||
+    order.status === "DELIVERED"
+      ? "approved"
+      : order.status === "CANCELLED" ||
+          order.mpPaymentStatus === "rejected" ||
+          order.mpPaymentStatus === "cancelled" ||
+          order.mpPaymentStatus === "canceled"
+        ? "rejected"
+        : "pending";
+
+  const messages = {
+    approved: {
+      title: "Pago aprobado",
+      description: `El pedido ${order.orderNumber} está confirmado.`,
+    },
+    pending: {
+      title: "Pago pendiente",
+      description:
+        "Estamos esperando la confirmación de Mercado Pago. Esta página se actualizará automáticamente.",
+    },
+    rejected: {
+      title: "Pago rechazado",
+      description:
+        "Mercado Pago no aprobó el pago. Puedes volver a intentarlo desde tu carrito.",
+    },
+  } as const;
+  const message = messages[result];
+
+  return (
+    <main className={styles.page}>
+      <section className={styles.card} aria-live="polite">
+        <span className={`${styles.icon} ${styles[result]}`} aria-hidden="true">
+          {result === "approved" ? "✓" : result === "rejected" ? "×" : "…"}
+        </span>
+        <h1>{message.title}</h1>
+        <p>{message.description}</p>
+        {result === "pending" && <ResultRefresh />}
+        <a className={styles.link} href="/perfilusuario">
+          Volver a mis pedidos
+        </a>
+      </section>
+    </main>
+  );
+}

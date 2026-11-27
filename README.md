@@ -1,5 +1,30 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Mercado Pago Checkout Pro
+
+The checkout uses Mercado Pago's Orders API and the official Node.js SDK. Configure
+`MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, and `NEXT_PUBLIC_APP_URL` in `.env`.
+Use an application test access token and the webhook signing secret configured
+for that application. Never expose the access token in client-side code.
+
+For local testing:
+
+1. Create a Mercado Pago application and copy its **test** Access Token.
+2. Apply pending database migrations with `npx prisma migrate deploy`. Set
+   `NEXT_PUBLIC_APP_URL` to `http://localhost:3000`, then run `npm run dev`.
+3. Expose port 3000 with a tunnel, for example `ngrok http 3000`. Set
+   `NEXT_PUBLIC_APP_URL` to the tunnel's HTTPS URL and restart the app.
+4. In the Mercado Pago application, configure the test Webhook URL as
+   `<tunnel-https-url>/api/webhooks/mercadopago`, enable **Orders** notifications,
+   and copy the generated signing secret to `MP_WEBHOOK_SECRET`.
+5. Create or use a buyer account in this app, start checkout, and complete the
+   payment in an incognito Mercado Pago checkout using the test card details
+   and cardholder names documented in Mercado Pago's
+   [Checkout Pro test purchase guide](https://www.mercadopago.com.mx/developers/es/docs/checkout-pro-orders/integration-test/test-purchase-with-card).
+   `APRO` simulates approval, `OTHE` rejection, and `CONT` a pending payment.
+   Mercado Pago's current Orders API test flow does not require a separate
+   Mercado Pago test buyer account.
+
 ## Getting Started
 
 First, run the development server:

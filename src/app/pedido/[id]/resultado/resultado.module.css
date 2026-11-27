@@ -1,0 +1,61 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: #f4f4ff;
+  color: #343959;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  width: min(100%, 520px);
+  padding: 40px 32px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(52, 57, 89, 0.12);
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.approved {
+  background: #e6f7ed;
+  color: #16834a;
+}
+
+.pending {
+  background: #fff3e9;
+  color: #d9711e;
+}
+
+.rejected {
+  background: #fdeaea;
+  color: #c33b3b;
+}
+
+.card h1 {
+  margin: 0 0 12px;
+}
+
+.card p {
+  margin: 0;
+  color: #626783;
+  line-height: 1.6;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #4c5075;
+  font-weight: 700;
+}

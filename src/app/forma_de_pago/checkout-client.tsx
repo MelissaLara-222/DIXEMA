@@ -11,7 +11,6 @@ import {
   CreditCard,
   FileText,
   MapPin,
-  Package,
   ShieldCheck,
   Truck,
 } from "lucide-react";
@@ -78,9 +77,6 @@ export default function CheckoutClient({
   const [rfc, setRfc] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [createdOrderNumber, setCreatedOrderNumber] = useState<string | null>(
-    null,
-  );
 
   const selectedAddress =
     initialData.addresses.find((address) => address.id === selectedAddressId) ??
@@ -166,7 +162,7 @@ export default function CheckoutClient({
         setError(result.error);
         return;
       }
-      setCreatedOrderNumber(result.orderNumber);
+      window.location.assign(result.checkoutUrl);
     } catch {
       setError(
         "No se pudo crear el pedido. Revisa tus datos e inténtalo de nuevo.",
@@ -433,8 +429,7 @@ export default function CheckoutClient({
                   <div>
                     <strong>Mercado Pago</strong>
                     <p>
-                      Pagarás de forma segura con Mercado Pago. Podrás elegir
-                      tarjeta, transferencia o efectivo en su pantalla de pago.
+                      Completarás el pago en la página segura de Mercado Pago.
                     </p>
                   </div>
                 </div>
@@ -522,16 +517,11 @@ export default function CheckoutClient({
                   type="submit"
                   disabled={
                     isSaving ||
-                    createdOrderNumber !== null ||
                     initialData.lines.length === 0 ||
                     firstLineError !== undefined
                   }
                 >
-                  {isSaving
-                    ? "Guardando pedido..."
-                    : createdOrderNumber
-                      ? "Pedido pendiente creado"
-                      : "Continuar de forma segura"}
+                  {isSaving ? "Conectando con Mercado Pago..." : "Pagar con Mercado Pago"}
                 </button>
               </section>
             </aside>
@@ -547,13 +537,6 @@ export default function CheckoutClient({
             <p className="checkout-message error-message" role="alert">
               <AlertCircle aria-hidden="true" />
               {firstLineError}
-            </p>
-          )}
-          {createdOrderNumber && (
-            <p className="checkout-message success-message" role="status">
-              <Package aria-hidden="true" />
-              Pedido {createdOrderNumber} creado como pendiente. No se ha
-              cobrado ni se modificaron el stock o el carrito.
             </p>
           )}
         </form>

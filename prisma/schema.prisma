@@ -225,7 +225,9 @@ model Order {
   requiresInvoice Boolean       @default(false)
   rfc             String?
   paymentMethod   String?
+  mpOrderId       String?       @unique
   mpPaymentId     String?       @unique
+  mpPaymentStatus String?
   carrier         String?
   trackingNumber  String?
   shippedAt       DateTime?
