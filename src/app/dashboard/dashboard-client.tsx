@@ -3,6 +3,7 @@
 
 import { Fragment, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { advanceSupplierOrder } from "@/actions/ventas-mayoreo";
 import {
   LayoutDashboard,
@@ -21,10 +22,18 @@ import "./dashboard.css";
 export type DashboardProduct = {
   id: string;
   title: string;
-  basePrice: number;
+  price: string;
   stock: number;
-  images: string[];
+  image: string;
   category: { name: string };
+};
+
+export type DashboardRecentActivity = {
+  id: string;
+  orderNumber: string;
+  buyerName: string;
+  elapsed: string;
+  items: string[];
 };
 
 export type DashboardSalesOrder = {
@@ -50,6 +59,12 @@ type Props = {
   products: DashboardProduct[];
   salesOrders: DashboardSalesOrder[];
   companyName: string;
+  hasCompany: boolean;
+  monthlySales: string;
+  newOrderCount: number;
+  customerCount: number;
+  criticalStockCount: number;
+  recentActivity: DashboardRecentActivity[];
 };
 
 // Definimos los tipos de pestañas permitidas
@@ -59,6 +74,12 @@ export default function DashboardClient({
   products,
   salesOrders,
   companyName,
+  hasCompany,
+  monthlySales,
+  newOrderCount,
+  customerCount,
+  criticalStockCount,
+  recentActivity,
 }: Props) {
   const [tab, setTab] = useState<TabType>("panel");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -153,13 +174,24 @@ export default function DashboardClient({
         </header>
 
         <div className="view-wrapper">
+          {!hasCompany && tab !== "ventas" && (
+            <div className="card dashboard-no-company" role="status">
+              Aún no has publicado productos
+            </div>
+          )}
           {tab === "panel" && (
             <Panel
               companyName={companyName}
-              criticalStockCount={products.filter((product) => product.stock < 5).length}
+              monthlySales={monthlySales}
+              newOrderCount={newOrderCount}
+              customerCount={customerCount}
+              criticalStockCount={criticalStockCount}
+              recentActivity={recentActivity}
             />
           )}
-          {tab === "productos" && <Productos products={products} />}
+          {tab === "productos" && (
+            <Productos products={products} hasCompany={hasCompany} />
+          )}
           {tab === "ventas" && <Ventas orders={salesOrders} />}
           {tab === "inventario" && <Inventario products={products} />}
         </div>
@@ -172,10 +204,18 @@ export default function DashboardClient({
 
 function Panel({
   companyName,
+  monthlySales,
+  newOrderCount,
+  customerCount,
   criticalStockCount,
+  recentActivity,
 }: {
   companyName: string;
+  monthlySales: string;
+  newOrderCount: number;
+  customerCount: number;
   criticalStockCount: number;
+  recentActivity: DashboardRecentActivity[];
 }) {
   return (
     <div className="fade-in">
@@ -191,17 +231,17 @@ function Panel({
       <div className="stats-grid">
         <Stat
           title="Ventas Mes"
-          value="$125,400"
+          value={monthlySales}
           icon={<TrendingUp color="#f3961c" />}
         />
         <Stat
           title="Pedidos Nuevos"
-          value="18"
+          value={String(newOrderCount)}
           icon={<ShoppingCart color="#f3961c" />}
         />
         <Stat
-          title="Clientes Pyme"
-          value="54"
+          title="Clientes"
+          value={String(customerCount)}
           icon={<Users color="#f3961c" />}
         />
         <Stat
@@ -221,19 +261,24 @@ function Panel({
 
         <div className="card activity-feed">
           <h3>Actividad Reciente</h3>
-          <ul className="list-minimal">
-            <li>
-              <strong>#552</strong> Abarrotes Lulú{" "}
-              <span className="time">2m</span>
-            </li>
-            <li>
-              <strong>#551</strong> Tienda Neto <span className="time">1h</span>
-            </li>
-            <li>
-              <strong>Stock</strong> Laptop Air bajo{" "}
-              <span className="time">3h</span>
-            </li>
-          </ul>
+          {recentActivity.length === 0 ? (
+            <p className="activity-empty">Sin actividad reciente</p>
+          ) : (
+            <ul className="activity-list">
+              {recentActivity.map((activity) => (
+                <li key={activity.id}>
+                  <div className="activity-order-heading">
+                    <strong>{activity.orderNumber}</strong>
+                    <span className="time">{activity.elapsed}</span>
+                  </div>
+                  <span>{activity.buyerName}</span>
+                  <span className="activity-order-items">
+                    {activity.items.join(", ")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>
@@ -258,52 +303,54 @@ function Stat({ title, value, icon }: StatProps) {
   );
 }
 
-function Productos({ products }: { products: DashboardProduct[] }) {
+function Productos({
+  products,
+  hasCompany,
+}: {
+  products: DashboardProduct[];
+  hasCompany: boolean;
+}) {
   return (
     <div className="fade-in">
       <h1>
         Mis <span>Productos</span>
       </h1>
-      <div className="products-grid">
-        {products.map((product) => (
-          <div key={product.id} className="card product-card">
-            {product.images[0] ? (
+      {products.length === 0 ? (
+        <div className="card product-empty">
+          <p>Aún no tienes productos</p>
+          {!hasCompany && (
+            <p className="product-empty-note">
+              Aún no has publicado productos
+            </p>
+          )}
+          <Link className="product-create-button" href="/nuevo_producto">
+            Agregar producto
+          </Link>
+        </div>
+      ) : (
+        <div className="products-grid">
+          {products.map((product) => (
+            <div key={product.id} className="card product-card">
               <img
-                src={product.images[0]}
+                src={product.image}
                 alt={product.title}
                 className="product-img-render"
               />
-            ) : (
-              <div
-                className="product-img-render"
-                role="img"
-                aria-label={`Sin imagen para ${product.title}`}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minHeight: "140px",
-                  backgroundColor: "#F4F4FF",
-                  color: "#737aa8",
-                }}
-              >
-                <Package size={36} aria-hidden="true" />
-              </div>
-            )}
-            <div className="product-info">
-              <h3>{product.title}</h3>
-              <div className="price-row">
-                <strong>${product.basePrice}</strong>
-                <span
-                  className={`stock-label ${product.stock < 5 ? "low-stock" : ""}`}
-                >
-                  Stock: {product.stock}
-                </span>
+              <div className="product-info">
+                <h3>{product.title}</h3>
+                <div className="price-row">
+                  <strong>{product.price}</strong>
+                  <span
+                    className={`stock-label ${product.stock < 5 ? "low-stock" : ""}`}
+                  >
+                    Stock: {product.stock}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -641,8 +688,9 @@ function Inventario({ products }: { products: DashboardProduct[] }) {
           <div className="card alert-card" key={product.id}>
             <AlertTriangle size={32} color="#f3961c" />
             <div className="alert-text">
-              <h3>{product.title} con stock crítico</h3>
-              <p>Quedan {product.stock} unidades en inventario.</p>
+              <h3>
+                {product.title}: quedan {product.stock} unidades
+              </h3>
             </div>
           </div>
         ))

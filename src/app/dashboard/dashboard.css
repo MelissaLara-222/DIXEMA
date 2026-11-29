@@ -297,6 +297,66 @@ td { padding: 15px; border-top: 1px solid var(--color-borde); }
 .sales-feedback { grid-column: 1 / -1; color: #388e5a; font-size: 0.88rem; }
 .sales-feedback-error { color: #b42318; }
 
+/* --- PANEL, PRODUCTOS E INVENTARIO --- */
+.dashboard-no-company {
+    margin-bottom: 20px;
+    color: var(--color-texto-suave);
+}
+
+.product-empty {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.product-empty p { color: var(--color-texto-suave); }
+.product-empty-note { font-size: 0.9rem; }
+
+.product-create-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--color-naranja-primario);
+    color: var(--color-blanco);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.activity-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activity-list li {
+    display: grid;
+    gap: 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-borde);
+    font-size: 0.88rem;
+}
+
+.activity-order-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.activity-order-items {
+    color: var(--color-texto-suave);
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+.activity-empty { color: var(--color-texto-suave); }
+
 /* --- 8. ANIMACIONES --- */
 .fade-in { animation: fadeIn 0.4s ease-out; }
 @keyframes fadeIn {
