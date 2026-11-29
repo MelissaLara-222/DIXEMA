@@ -1,5 +1,5 @@
 /* Reset básico */
-:root {
+.page-bienvenida {
   /* Colors */
   --color-fondo-externo: #737aa8; /* Color azulado para el fondo de la página */
   --white-color: #fff;
@@ -12,14 +12,14 @@
   --medium-gray-color: #ccc;
 }
 
-* {
+.page-bienvenida *, .page-bienvenida *::before, .page-bienvenida *::after {
     box-sizing: border-box; /* Incluye el borde y el padding en el tamaño total del elemento */
     margin: 0;              /* Elimina márgenes por defecto del navegador */
     padding: 0;             /* Elimina rellenos por defecto del navegador */
     font-family: 'Poopins', sans-serif;
 }
 
-body {
+.page-bienvenida {
     font-family: 'Poppins', sans-serif;    /* Fuente principal para todo el texto */
     background-color: var(--light-pink-color); /* Aplica el azul al fondo */
     display: flex;                         /* Activa el modo caja flexible */
@@ -29,7 +29,7 @@ body {
 }
 
 /* Capa decorativa con puntos */
-.background-dots {
+.page-bienvenida.background-dots {
     width: 100%;                           /* Ocupa todo el ancho */
     min-height: 100vh;                     /* Ocupa todo el alto */
     display: flex;                         /* Centra el contenido interior */
@@ -42,7 +42,7 @@ body {
 }
 
 /* --- 4. BOTÓN REGRESAR (Ajuste de altura) --- */
-.btn-back {
+.page-bienvenida .btn-back {
     position: absolute;
     top: 20px;
     left: 20px;
@@ -63,7 +63,7 @@ body {
 }
 
 
-.btn-back:hover { color: var(--color-fondo-externo);
+.page-bienvenida .btn-back:hover { color: var(--color-fondo-externo);
   background-color: var(--dark-orange);
   color: white;
   transform: translateY(-2px);
@@ -71,7 +71,7 @@ body {
 
 
 /* Contenedor principal */
-.container {
+.page-bienvenida .container {
   width: 100%; 
   margin-top: 40px;
   min-height: calc(100vh - 140px);
@@ -80,7 +80,7 @@ body {
 }
 
 /* Título */
-.title {
+.page-bienvenida .title {
   color: var(--dark-color);
   font-size: 1.8rem;
   margin-bottom: 50px;
@@ -88,26 +88,26 @@ body {
   font-weight: bold;
 }
 
-.title span {
+.page-bienvenida .title span {
   color: var(--dark-orange);
   font-weight: 600;
 }
 
 /* Cards */
-.cards {
+.page-bienvenida .cards {
   display: flex;
   justify-content: center;
   gap: 60px;
   flex-wrap: wrap;
 }
 
-.cards a{
+.page-bienvenida .cards a{
   text-decoration: none;
   color: #fff;
 }
 
 /* Card general */
-.card {
+.page-bienvenida .card {
   width: 240px;
   border-radius: 18px;
   padding: 30px 20px;
@@ -116,46 +116,46 @@ body {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card:hover {
+.page-bienvenida .card:hover {
   transform: translateY(-8px);
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
 }
 
-.card img {
+.page-bienvenida .card img {
   width: 200px;
   margin-bottom: 20px;
 }
 
-.card h2 {
+.page-bienvenida .card h2 {
   margin-bottom: 15px;
   font-size: 1.5rem;
   font-weight: bold;
 }
 
-.card p {
+.page-bienvenida .card p {
   font-size: 0.9rem;
   line-height: 1.4;
 }
 
-.card .img-provider{
+.page-bienvenida .card .img-provider{
   margin-bottom: 25px;
   margin-top: 15px;
   
 }
 
 /* Proveedor */
-.provider {
+.page-bienvenida .provider {
   background: linear-gradient( 3deg, var(--dark-color) 0%, var(--primary-color) 100%);
 }
 
 /* Comprador */
-.buyer {
+.page-bienvenida .buyer {
   background: linear-gradient( 3deg, var(--secondary-color) 0%, var(--naranja-claro) 100%);
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .cards {
+  .page-bienvenida .cards {
     gap: 30px;
   }
 }

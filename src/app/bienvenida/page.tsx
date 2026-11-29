@@ -4,7 +4,7 @@ import "./bienvenida.css";
 
 export default function BienvenidaPage() {
   return (
-    <main className="background-dots">
+    <main className="background-dots page-bienvenida">
       <Link href="../" className="btn-back">
         <svg
           xmlns="http://www.w3.org/2000/svg"
