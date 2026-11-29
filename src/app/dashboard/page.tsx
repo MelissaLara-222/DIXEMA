@@ -166,7 +166,7 @@ export default async function DashboardPage() {
       prisma.order.groupBy({
         by: ["buyerId"],
         where: {
-          status: "PAYMENT_CONFIRMED",
+          status: { in: [...salesStatuses] },
           items: { some: { product: { companyId } } },
         },
       }),
