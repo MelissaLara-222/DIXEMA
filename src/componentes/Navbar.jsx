@@ -10,13 +10,20 @@ import Image from "next/image";
 import { useShop } from "../context/ShopContext";
 import styles from "../app/iniciousuarios/iniciousuarios.module.css";
 
-export default function Navbar({ onSearch }) {
+/** @param {{ onSearch?: (value: string) => void }} props */
+export default function Navbar(props = {}) {
+  const { onSearch } = props;
   const { favorites } = useShop();
   const pathname = usePathname();
   const navRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+  const canSearch = typeof onSearch === "function";
+  const isActiveLink = (href) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+  const navLinkClassName = (href) =>
+    `${styles.navLink}${isActiveLink(href) ? ` ${styles.activeNavLink}` : ""}`;
 
   const closePanels = () => {
     setMenuOpen(false);
@@ -63,7 +70,7 @@ export default function Navbar({ onSearch }) {
       {/* FILA SUPERIOR */}
       <div className={styles.navTop}>
         <div className={styles.navLeft}>
-          <Link href="#" className={styles.navlogo}>
+          <Link href="/iniciousuarios" className={styles.navlogo}>
             <Image
               src="/images/logo-dixema.png"
               alt="logo"
@@ -75,24 +82,26 @@ export default function Navbar({ onSearch }) {
           </Link>
         </div>
 
-        <div className={styles.navCenter}>
-          <div className={styles.searchContainer}>
-            <input
-              className={styles.searchInput}
-              type="text"
-              placeholder="Buscar productos..."
-              value={searchValue}
-              onChange={handleSearchChange}
-            />
-            <button
-              type="button"
-              className={styles.searchButton}
-              aria-label="Buscar productos"
-            >
-              <i className="bx bx-search"></i>
-            </button>
+        {canSearch && (
+          <div className={styles.navCenter}>
+            <div className={styles.searchContainer}>
+              <input
+                className={styles.searchInput}
+                type="text"
+                placeholder="Buscar productos..."
+                value={searchValue}
+                onChange={handleSearchChange}
+              />
+              <button
+                type="button"
+                className={styles.searchButton}
+                aria-label="Buscar productos"
+              >
+                <i className="bx bx-search"></i>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className={styles.navRight}>
           {/* FAVORITOS */}
@@ -141,19 +150,21 @@ export default function Navbar({ onSearch }) {
         </div>
 
         <div className={styles.mobileControls}>
-          <button
-            type="button"
-            className={styles.mobileActionButton}
-            aria-label={searchOpen ? "Cerrar búsqueda" : "Abrir búsqueda"}
-            aria-expanded={searchOpen}
-            aria-controls="buyer-navbar-search"
-            onClick={() => {
-              setSearchOpen((isOpen) => !isOpen);
-              setMenuOpen(false);
-            }}
-          >
-            <Search size={22} aria-hidden="true" />
-          </button>
+          {canSearch && (
+            <button
+              type="button"
+              className={styles.mobileActionButton}
+              aria-label={searchOpen ? "Cerrar búsqueda" : "Abrir búsqueda"}
+              aria-expanded={searchOpen}
+              aria-controls="buyer-navbar-search"
+              onClick={() => {
+                setSearchOpen((isOpen) => !isOpen);
+                setMenuOpen(false);
+              }}
+            >
+              <Search size={22} aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             className={styles.mobileActionButton}
@@ -174,19 +185,21 @@ export default function Navbar({ onSearch }) {
         </div>
       </div>
 
-      <div
-        className={styles.mobileSearchPanel}
-        id="buyer-navbar-search"
-        hidden={!searchOpen}
-      >
-        <input
-          className={styles.mobileSearchInput}
-          type="text"
-          placeholder="Buscar productos..."
-          value={searchValue}
-          onChange={handleSearchChange}
-        />
-      </div>
+      {canSearch && (
+        <div
+          className={styles.mobileSearchPanel}
+          id="buyer-navbar-search"
+          hidden={!searchOpen}
+        >
+          <input
+            className={styles.mobileSearchInput}
+            type="text"
+            placeholder="Buscar productos..."
+            value={searchValue}
+            onChange={handleSearchChange}
+          />
+        </div>
+      )}
 
       {/* FILA INFERIOR */}
       <ul
@@ -197,19 +210,33 @@ export default function Navbar({ onSearch }) {
         onClick={closePanels}
       >
         <li>
-          <Link href="/iniciousuarios" className={styles.navLink}>
+          <Link
+            href="/iniciousuarios"
+            className={navLinkClassName("/iniciousuarios")}
+            aria-current={
+              isActiveLink("/iniciousuarios") ? "page" : undefined
+            }
+          >
             <i className="bx bx-home"></i> Inicio
           </Link>
         </li>
 
         <li>
-          <Link href="/perfilusuario" className={styles.navLink}>
+          <Link
+            href="/perfilusuario"
+            className={navLinkClassName("/perfilusuario")}
+            aria-current={isActiveLink("/perfilusuario") ? "page" : undefined}
+          >
             <i className="bx bx-user"></i> Perfil
           </Link>
         </li>
 
         <li>
-          <Link href="/notificaciones" className={styles.navLink}>
+          <Link
+            href="/notificaciones"
+            className={navLinkClassName("/notificaciones")}
+            aria-current={isActiveLink("/notificaciones") ? "page" : undefined}
+          >
             <i className="bx bx-bell"></i> Notificaciones
             <span className={styles.notificationBadge}>0</span>
           </Link>
@@ -218,8 +245,9 @@ export default function Navbar({ onSearch }) {
         <li className={styles.mobileOnlyNavItem}>
           <Link
             href="/favoritos"
-            className={styles.navLink}
+            className={navLinkClassName("/favoritos")}
             style={{ position: "relative" }}
+            aria-current={isActiveLink("/favoritos") ? "page" : undefined}
           >
             <i className="bx bx-heart"></i> Favoritos
             {favorites.length > 0 && (
@@ -231,13 +259,21 @@ export default function Navbar({ onSearch }) {
         </li>
 
         <li className={styles.mobileOnlyNavItem}>
-          <Link href="/carrito" className={styles.navLink}>
+          <Link
+            href="/carrito"
+            className={navLinkClassName("/carrito")}
+            aria-current={isActiveLink("/carrito") ? "page" : undefined}
+          >
             <i className="bx bx-cart"></i> Mis compras
           </Link>
         </li>
 
         <li>
-          <Link href="/categorias" className={styles.navLink}>
+          <Link
+            href="/categorias"
+            className={navLinkClassName("/categorias")}
+            aria-current={isActiveLink("/categorias") ? "page" : undefined}
+          >
             <i className="bx bx-grid-alt"></i> Categorías
           </Link>
         </li>

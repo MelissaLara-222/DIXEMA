@@ -163,7 +163,7 @@ export default function DashboardClient({
   ];
 
   return (
-    <div className="layout">
+    <div className="layout page-dashboard-proveedor">
       {/* Overlay para móviles */}
       {isMenuOpen && (
         <div

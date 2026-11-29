@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle, Clock, XCircle } from "lucide-react";
 import { getSession } from "@/lib/session";
 import prisma from "@/lib/prisma";
 import { getPaymentMode } from "@/lib/payment-mode";
+import Navbar from "@/componentes/Navbar";
 import DemoPaymentControls from "./demo-payment-controls";
 import ResultRefresh from "./result-refresh";
 import styles from "./resultado.module.css";
@@ -124,6 +125,7 @@ export default async function ResultadoPedidoPage({
 
   return (
     <main className={styles.page}>
+      <Navbar />
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link className={styles.backLink} href="/mis_pedidos">

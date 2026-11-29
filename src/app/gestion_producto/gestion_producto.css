@@ -1,5 +1,5 @@
 /* --- 1. VARIABLES GLOBALES --- */
-:root {
+.page-gestion-producto {
     --color-sidebar: #737aa8; 
     --color-fondo-main: #F4F4FF;
     --color-blanco: #FFFFFF;
@@ -23,7 +23,7 @@
 }
 
 /* --- 3. SIDEBAR (DIXEMA) --- */
-.sidebar {
+.page-gestion-producto .sidebar {
     background-color: var(--color-sidebar);
     padding: 40px 20px;
     display: flex;
@@ -60,7 +60,8 @@
     font-weight: 500;
 }
 
-.nav-item.active, .nav-item:hover {
+.page-gestion-producto .nav-item.active,
+.page-gestion-producto .nav-item:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -86,7 +87,7 @@
 }
 
 /* Elementos que reaccionan al scroll */
-.welcome-msg, .header-tools, .hamburger-btn {
+.welcome-msg, .header-tools, .page-gestion-producto .hamburger-btn {
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     opacity: 1;
 }
@@ -108,7 +109,7 @@
     gap: 15px;
 }
 
-.hamburger-btn {
+.page-gestion-producto .hamburger-btn {
     display: none; 
     background: var(--color-sidebar);
     color: white;
@@ -274,7 +275,7 @@
 .day-number.today { background-color: var(--color-naranja-primario); color: white; border-radius: 8px; }
 
 /* --- 10. DISEÑO RESPONSIVO --- */
-.menu-overlay {
+.page-gestion-producto .menu-overlay {
     position: fixed;
     top: 0; left: 0;
     width: 100vw; height: 100vh;
@@ -291,15 +292,15 @@
 
 @media (max-width: 992px) {
     .dashboard-wrapper { grid-template-columns: 1fr; }
-    .hamburger-btn { display: block; }
-    .sidebar {
+    .page-gestion-producto .hamburger-btn { display: block; }
+    .page-gestion-producto .sidebar {
         position: fixed;
         left: -260px;
         top: 0;
         width: 260px;
         height: 100vh;
     }
-    .sidebar.open { left: 0; }
+    .page-gestion-producto .sidebar.open { left: 0; }
 }
 
 @media (max-width: 480px) {

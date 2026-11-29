@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Copy } from "lucide-react";
+import Navbar from "@/componentes/Navbar";
 import styles from "./rastreo.module.css";
 
 type Props = {
@@ -42,6 +43,7 @@ export default function RastreoClient({ data }: Props) {
 
   return (
     <main className={styles.page}>
+      <Navbar />
       <header className={styles.header}>
         <Link
           href={`/pedido/${data.orderId}`}
@@ -147,6 +149,9 @@ export default function RastreoClient({ data }: Props) {
           className={styles.secondaryButton}
         >
           Ver comprobante
+        </Link>
+        <Link href="/iniciousuarios" className={styles.secondaryButton}>
+          ← Volver al inicio
         </Link>
       </div>
     </main>

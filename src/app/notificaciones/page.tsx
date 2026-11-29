@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import prisma from "@/lib/prisma";
+import Navbar from "@/componentes/Navbar";
 import NotificacionesList, {
   type NotificationView,
 } from "@/componentes/notificaciones/notificaciones-list";
@@ -33,12 +34,15 @@ export default async function NotificacionesPage() {
   );
 
   return (
-    <NotificacionesList
-      initialNotifications={serializedNotifications}
-      role="BUYER"
-      backHref="/iniciousuarios"
-      description="Aquí encontrarás todas las actualizaciones de tus pedidos y mensajes."
-      emptyDescription="Aquí aparecerán las actualizaciones de tus pedidos y mensajes."
-    />
+    <>
+      <Navbar />
+      <NotificacionesList
+        initialNotifications={serializedNotifications}
+        role="BUYER"
+        backHref="/iniciousuarios"
+        description="Aquí encontrarás todas las actualizaciones de tus pedidos y mensajes."
+        emptyDescription="Aquí aparecerán las actualizaciones de tus pedidos y mensajes."
+      />
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import prisma from "@/lib/prisma";
+import Navbar from "@/componentes/Navbar";
 import PerfilUsuarioClient, {
   type PerfilUsuarioData,
 } from "./perfilusuario-client";
@@ -99,5 +100,10 @@ export default async function PerfilUsuarioPage() {
     })),
   };
 
-  return <PerfilUsuarioClient initialData={data} />;
+  return (
+    <>
+      <Navbar />
+      <PerfilUsuarioClient initialData={data} />
+    </>
+  );
 }

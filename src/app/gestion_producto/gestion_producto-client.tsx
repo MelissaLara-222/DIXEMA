@@ -167,7 +167,7 @@ export default function GestionProductoClient({
   };
 
   return (
-    <div className="dashboard-wrapper" key={pathname}>
+    <div className="dashboard-wrapper page-gestion-producto" key={pathname}>
       {isMenuOpen && (
         <div
           className="menu-overlay"

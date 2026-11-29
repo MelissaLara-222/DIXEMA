@@ -1,7 +1,7 @@
 /* --- 1. IMPORTACIÓN DE FUENTES Y VARIABLES --- */
 @import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
 
-:root {
+.page-dashboard-proveedor {
     --color-sidebar: #737aa8; 
     --color-fondo-main: #F4F4FF;
     --color-blanco: #FFFFFF;
@@ -16,9 +16,9 @@
 }
 
 /* --- 2. RESET Y BASES --- */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+.page-dashboard-proveedor * { margin: 0; padding: 0; box-sizing: border-box; }
 
-body {
+.page-dashboard-proveedor {
     background-color: var(--color-fondo-main);
     font-family: 'Poppins', sans-serif;
     color: var(--color-texto-oscuro);
@@ -28,7 +28,7 @@ body {
 .layout { display: flex; min-height: 100vh; }
 
 /* --- 3. SIDEBAR --- */
-.sidebar {
+.page-dashboard-proveedor .sidebar {
     width: 260px;
     background-color: var(--color-sidebar);
     color: var(--color-blanco);
@@ -72,7 +72,8 @@ body {
     font-size: 1rem;
 }
 
-.menu button:hover, .menu button.active {
+.page-dashboard-proveedor .menu button:hover,
+.page-dashboard-proveedor .menu button.active {
     background-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -101,8 +102,8 @@ body {
 
 .view-wrapper { max-width: 1100px; margin: 0 auto; }
 
-h1 { font-weight: 700; margin-bottom: 25px; font-size: 2.2rem; }
-h1 span { color: var(--color-naranja-primario); font-family: 'Balsamiq Sans', cursive; }
+.page-dashboard-proveedor h1 { font-weight: 700; margin-bottom: 25px; font-size: 2.2rem; }
+.page-dashboard-proveedor h1 span { color: var(--color-naranja-primario); font-family: 'Balsamiq Sans', cursive; }
 
 /* --- 5. COMPONENTES Y GRIDS --- */
 .card {
@@ -141,7 +142,7 @@ h1 span { color: var(--color-naranja-primario); font-family: 'Balsamiq Sans', cu
     z-index: 1000;
 }
 
-.hamburger-btn, .close-menu-btn {
+.page-dashboard-proveedor .hamburger-btn, .close-menu-btn {
     background: none;
     border: none;
     cursor: pointer;
@@ -150,7 +151,7 @@ h1 span { color: var(--color-naranja-primario); font-family: 'Balsamiq Sans', cu
 
 .close-menu-btn { color: white; display: none; }
 
-.menu-overlay {
+.page-dashboard-proveedor .menu-overlay {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
@@ -161,9 +162,9 @@ h1 span { color: var(--color-naranja-primario); font-family: 'Balsamiq Sans', cu
 
 /* --- 7. TABLAS --- */
 .table-responsive { width: 100%; overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 600px; }
-th { background: #F9FAFB; padding: 15px; text-align: left; color: var(--color-sidebar); }
-td { padding: 15px; border-top: 1px solid var(--color-borde); }
+.page-dashboard-proveedor table { width: 100%; border-collapse: collapse; min-width: 600px; }
+.page-dashboard-proveedor th { background: #F9FAFB; padding: 15px; text-align: left; color: var(--color-sidebar); }
+.page-dashboard-proveedor td { padding: 15px; border-top: 1px solid var(--color-borde); }
 
 /* --- VENTAS MAYOREO --- */
 .sales-empty {
@@ -369,7 +370,7 @@ td { padding: 15px; border-top: 1px solid var(--color-borde); }
 /*_________________________________________________________*/
 
 @media (max-width: 992px) {
-    .sidebar { 
+    .page-dashboard-proveedor .sidebar {
         /* 1. Lo mandamos mucho más lejos a la izquierda para asegurar que desaparezca */
         left: -400px !important; 
         position: fixed;
@@ -384,7 +385,7 @@ td { padding: 15px; border-top: 1px solid var(--color-borde); }
     }
 
     /* 3. Cuando el menú se abre, usamos transform en lugar de left para que sea más fluido */
-    .sidebar.open { 
+    .page-dashboard-proveedor .sidebar.open {
         transform: translateX(400px); 
         box-shadow: 10px 0 40px rgba(0, 0, 0, 0.2) !important;
     }
@@ -416,7 +417,7 @@ td { padding: 15px; border-top: 1px solid var(--color-borde); }
         z-index: 900;
     }
 
-    .hamburger-btn {
+    .page-dashboard-proveedor .hamburger-btn {
         background: transparent !important;
         color: var(--color-sidebar);
         border: none !important;

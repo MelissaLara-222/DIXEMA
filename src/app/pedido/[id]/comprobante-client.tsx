@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Clock3, Truck } from "lucide-react";
+import Navbar from "@/componentes/Navbar";
 import styles from "./comprobante.module.css";
 
 export type ComprobanteData = {
@@ -52,6 +53,7 @@ export default function ComprobanteClient({
 
   return (
     <main className={styles.page}>
+      <Navbar />
       <header className={styles.header}>
         <Link
           href="/mis_pedidos"
@@ -187,6 +189,9 @@ export default function ComprobanteClient({
           >
             <Truck size={18} />
             Ir a rastrear pedido
+          </Link>
+          <Link href="/iniciousuarios" className={styles.secondaryButton}>
+            ← Volver al inicio
           </Link>
         </div>
       </section>

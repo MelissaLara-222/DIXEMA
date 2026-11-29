@@ -550,7 +550,7 @@
 
 @media (max-width: 1023px) {
   .page {
-    padding: 20px 16px 120px;
+    padding: 20px 16px calc(88px + env(safe-area-inset-bottom));
   }
 
   .layout {
@@ -563,17 +563,17 @@
 
   .mobileSummary {
     position: fixed;
-    z-index: 20;
+    z-index: 10;
     right: 0;
     bottom: 0;
     left: 0;
     width: 100%;
-    min-height: 76px;
-    padding: 12px 20px max(12px, env(safe-area-inset-bottom));
-    display: flex;
+    max-height: calc(72px + env(safe-area-inset-bottom));
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 110px;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     background: var(--purple);
     border-radius: 16px 16px 0 0;
     box-shadow: 0 -4px 20px rgb(69 61 142 / 20%);
@@ -581,37 +581,43 @@
   }
 
   .mobileSummary .selectAll {
-    flex: none;
-    font-size: 0.88rem;
+    gap: 6px;
+    font-size: 0.82rem;
   }
 
   .mobileSummary .summaryTotals {
     width: auto;
-    margin-left: auto;
+    min-width: 0;
+    margin: 0;
     justify-items: end;
     text-align: right;
   }
 
   .mobileSummary .summaryCaption {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    line-height: 1.1;
+    white-space: normal;
   }
 
   .mobileSummary .totalPrice {
-    font-size: 1.15rem;
+    font-size: 1rem;
+    line-height: 1.1;
+    white-space: normal;
   }
 
   .mobileSummary .buyButton {
-    width: auto;
-    min-width: 100px;
+    width: 110px;
+    min-width: 110px;
+    padding: 0 8px;
     min-height: 42px;
-    padding: 0 16px;
     font-size: 0.88rem;
+    white-space: nowrap;
   }
 }
 
 @media (max-width: 640px) {
   .page {
-    padding: 16px 12px 110px;
+    padding: 16px 12px calc(88px + env(safe-area-inset-bottom));
   }
 
   .header {

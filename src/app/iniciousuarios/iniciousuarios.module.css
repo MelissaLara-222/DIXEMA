@@ -154,6 +154,11 @@
   font-size: 14px;
 }
 
+.activeNavLink {
+  color: #ec802b;
+  font-weight: 700;
+}
+
 /* ======== FOOTER ========= */
 .footer {
   background: #837fa0;

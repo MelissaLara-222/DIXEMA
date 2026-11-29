@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import prisma from "@/lib/prisma";
+import Navbar from "@/componentes/Navbar";
 import styles from "./mis_pedidos.module.css";
 
 export const dynamic = "force-dynamic";
@@ -49,6 +50,7 @@ export default async function MisPedidosPage() {
 
   return (
     <main className={styles.page}>
+      <Navbar />
       <header className={styles.header}>
         <Link
           href="/perfilusuario"
