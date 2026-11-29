@@ -409,6 +409,13 @@
   margin: 0 auto;
 }
 
+.emptyProducts {
+  margin: 0 auto;
+  padding: 24px;
+  color: rgb(108, 116, 152);
+  text-align: center;
+}
+
 /* ESTRUCTURA DE LA CARD */
 .pCard {
   --card-accent: #382656;
