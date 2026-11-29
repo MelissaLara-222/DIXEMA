@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { advanceSupplierOrder } from "@/actions/ventas-mayoreo";
@@ -84,6 +84,54 @@ export default function DashboardClient({
   const [tab, setTab] = useState<TabType>("panel");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    let refreshInterval: number | null = null;
+
+    const stopRefreshInterval = () => {
+      if (refreshInterval !== null) {
+        window.clearInterval(refreshInterval);
+        refreshInterval = null;
+      }
+    };
+
+    const startRefreshInterval = () => {
+      if (
+        document.visibilityState === "visible" &&
+        refreshInterval === null
+      ) {
+        refreshInterval = window.setInterval(() => {
+          if (document.visibilityState === "visible") {
+            router.refresh();
+          }
+        }, 60_000);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        startRefreshInterval();
+      } else {
+        stopRefreshInterval();
+      }
+    };
+
+    const handleWindowFocus = () => {
+      if (document.visibilityState === "visible") {
+        router.refresh();
+      }
+    };
+
+    startRefreshInterval();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleWindowFocus);
+
+    return () => {
+      stopRefreshInterval();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleWindowFocus);
+    };
+  }, [router]);
 
   // Cerrar menú al cambiar de pestaña en móvil
   const handleTabChange = (newTab: TabType) => {
