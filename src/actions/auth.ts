@@ -250,15 +250,20 @@ export async function requestPasswordReset(formData: FormData) {
 
     // 3. Enviar el correo electrónico con Resend
     try {
-      const resultado = await getResend().emails.send({
+      await getResend().emails.send({
         from: "Dixema <onboarding@resend.dev>",
         to: email,
-        subject: "Prueba Resend",
-        html: "<h1>Hola</h1>",
+        subject: "Tu código de verificación - Dixema",
+        html: `
+          <div style="font-family: sans-serif; padding: 20px;">
+            <h2>Restablecer Contraseña</h2>
+            <p>Hola, recibimos una solicitud para restablecer la contraseña de tu cuenta en Dixema.</p>
+            <p>Tu código de verificación es:</p>
+            <h1 style="color: #6366f1; letter-spacing: 5px;">${code}</h1>
+            <p>Este código expira en 15 minutos.</p>
+          </div>
+        `,
       });
-
-      console.log("RESULTADO:", resultado);
-      console.log("API KEY EXISTE:", !!process.env.RESEND_API_KEY);
     } catch (error) {
       console.error("Error al enviar el correo:", error);
       return { error: "No se pudo enviar el correo de verificación." };
