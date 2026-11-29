@@ -6,6 +6,7 @@
 }
 
 .container {
+  box-sizing: border-box;
   width: min(100%, 720px);
   margin: 0 auto;
 }

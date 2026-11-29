@@ -3,7 +3,14 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Bell, Mail, Trash2, Truck } from "lucide-react";
+import {
+  ArrowLeft,
+  Bell,
+  Mail,
+  ShoppingBag,
+  Trash2,
+  Truck,
+} from "lucide-react";
 import {
   eliminarNotificacion,
   marcarLeida,
@@ -11,10 +18,11 @@ import {
 } from "@/actions/notificaciones";
 import {
   getNotificationCategory,
-  getSafeBuyerNotificationPath,
+  getSafeNotificationPath,
   type NotificationCategory,
+  type NotificationRole,
 } from "@/lib/notification-links";
-import styles from "./notificaciones.module.css";
+import styles from "./notificaciones-list.module.css";
 
 export type NotificationView = {
   id: string;
@@ -27,6 +35,14 @@ export type NotificationView = {
 
 type Filter = "all" | "orders" | "messages";
 type Feedback = { kind: "error"; message: string };
+
+type NotificacionesListProps = {
+  initialNotifications: NotificationView[];
+  role: NotificationRole;
+  backHref: string;
+  description: string;
+  emptyDescription: string;
+};
 
 function getDateParts(date: Date) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -65,17 +81,22 @@ function getDateLabel(value: string) {
   return `${day}-${month}-${year}`;
 }
 
-function getCategoryIcon(category: NotificationCategory) {
-  if (category === "orders") return Truck;
+function getCategoryIcon(
+  category: NotificationCategory,
+  role: NotificationRole,
+) {
+  if (category === "orders") return role === "SELLER" ? ShoppingBag : Truck;
   if (category === "messages") return Mail;
   return Bell;
 }
 
-export default function NotificacionesClient({
+export default function NotificacionesList({
   initialNotifications,
-}: {
-  initialNotifications: NotificationView[];
-}) {
+  role,
+  backHref,
+  description,
+  emptyDescription,
+}: NotificacionesListProps) {
   const router = useRouter();
   const [notifications, setNotifications] = useState(initialNotifications);
   const [filter, setFilter] = useState<Filter>("all");
@@ -126,9 +147,9 @@ export default function NotificacionesClient({
     () =>
       notifications.filter((notification) => {
         if (filter === "all") return true;
-        return getNotificationCategory(notification.link) === filter;
+        return getNotificationCategory(notification.link, role) === filter;
       }),
-    [filter, notifications],
+    [filter, notifications, role],
   );
   const unreadCount = notifications.filter(
     (notification) => !notification.isRead,
@@ -137,7 +158,7 @@ export default function NotificacionesClient({
   const handleMarkRead = async (notification: NotificationView) => {
     if (busyAction) return;
     const previousNotifications = notifications;
-    const clientPath = getSafeBuyerNotificationPath(notification.link);
+    const clientPath = getSafeNotificationPath(notification.link, role);
 
     setBusyAction(notification.id);
     setFeedback(null);
@@ -148,14 +169,14 @@ export default function NotificacionesClient({
     );
 
     try {
-      const result = await marcarLeida(notification.id);
+      const result = await marcarLeida(notification.id, role);
       if (!result.success) {
         setNotifications(previousNotifications);
         setFeedback({ kind: "error", message: result.error });
         return;
       }
 
-      const serverPath = getSafeBuyerNotificationPath(result.link ?? null);
+      const serverPath = getSafeNotificationPath(result.link ?? null, role);
       if (clientPath && serverPath && clientPath === serverPath) {
         router.push(serverPath);
       } else {
@@ -183,7 +204,7 @@ export default function NotificacionesClient({
     );
 
     try {
-      const result = await marcarTodasLeidas();
+      const result = await marcarTodasLeidas(role);
       if (!result.success) {
         setNotifications(previousNotifications);
         setFeedback({ kind: "error", message: result.error });
@@ -212,7 +233,7 @@ export default function NotificacionesClient({
     );
 
     try {
-      const result = await eliminarNotificacion(notificationId);
+      const result = await eliminarNotificacion(notificationId, role);
       if (!result.success) {
         setNotifications(previousNotifications);
         setFeedback({ kind: "error", message: result.error });
@@ -238,9 +259,9 @@ export default function NotificacionesClient({
     <main className={styles.page}>
       <div className={styles.container}>
         <header className={styles.header}>
-          <Link className={styles.backLink} href="/iniciousuarios">
+          <Link className={styles.backLink} href={backHref}>
             <ArrowLeft size={22} aria-hidden="true" />
-            <span className={styles.visuallyHidden}>Volver al inicio</span>
+            <span className={styles.visuallyHidden}>Regresar</span>
           </Link>
           <div className={styles.heading}>
             <h1>Notificaciones</h1>
@@ -260,10 +281,7 @@ export default function NotificacionesClient({
               Marcar todas como leídas
             </button>
           </div>
-          <p>
-            Aquí encontrarás todas las actualizaciones de tus pedidos y
-            mensajes.
-          </p>
+          <p>{description}</p>
         </section>
 
         {feedback && (
@@ -298,9 +316,7 @@ export default function NotificacionesClient({
           <section className={styles.emptyState}>
             <Bell size={54} strokeWidth={1.6} aria-hidden="true" />
             <h2>Aún no tienes notificaciones nuevas</h2>
-            <p>
-              Aquí aparecerán las actualizaciones de tus pedidos y mensajes.
-            </p>
+            <p>{emptyDescription}</p>
           </section>
         ) : showEmptyCategory ? (
           <p className={styles.emptyCategory}>
@@ -309,8 +325,8 @@ export default function NotificacionesClient({
         ) : (
           <ul className={styles.notificationList}>
             {filteredNotifications.map((notification) => {
-              const category = getNotificationCategory(notification.link);
-              const NotificationIcon = getCategoryIcon(category);
+              const category = getNotificationCategory(notification.link, role);
+              const NotificationIcon = getCategoryIcon(category, role);
               const isBusy = busyAction === notification.id;
 
               return (

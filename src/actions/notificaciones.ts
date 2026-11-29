@@ -5,19 +5,26 @@ import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import {
   getNotificationOrderId,
-  getSafeBuyerNotificationPath,
+  getSafeNotificationPath,
+  type NotificationRole,
 } from "@/lib/notification-links";
 
 type ActionResult =
   | { success: true }
   | { success: false; error: string };
 
-async function getBuyerId() {
+function getNotificationsPath(role: NotificationRole) {
+  return role === "BUYER" ? "/notificaciones" : "/notificacionesprovedor";
+}
+
+async function getUserIdForRole(role: NotificationRole) {
+  if (role !== "BUYER" && role !== "SELLER") return null;
+
   const session = await getSession();
-  if (!session || session.role !== "BUYER") return null;
+  if (!session || session.role !== role) return null;
 
   const user = await prisma.user.findFirst({
-    where: { id: session.userId, role: "BUYER" },
+    where: { id: session.userId, role },
     select: { id: true },
   });
   return user?.id ?? null;
@@ -25,12 +32,13 @@ async function getBuyerId() {
 
 export async function marcarLeida(
   notificationId: string,
+  role: NotificationRole,
 ): Promise<ActionResult & { link?: string | null }> {
-  const userId = await getBuyerId();
+  const userId = await getUserIdForRole(role);
   if (!userId) {
     return {
       success: false,
-      error: "Inicia sesión con una cuenta de comprador.",
+      error: "No tienes autorización para modificar estas notificaciones.",
     };
   }
   if (typeof notificationId !== "string" || !notificationId.trim()) {
@@ -60,8 +68,9 @@ export async function marcarLeida(
       };
     }
 
-    let link = getSafeBuyerNotificationPath(notification.link);
-    const orderId = link ? getNotificationOrderId(link) : null;
+    let link = getSafeNotificationPath(notification.link, role);
+    const orderId =
+      role === "BUYER" && link ? getNotificationOrderId(link) : null;
     if (orderId) {
       const order = await transaction.order.findFirst({
         where: { id: orderId, buyerId: userId },
@@ -74,16 +83,18 @@ export async function marcarLeida(
   });
 
   if (!result.success) return result;
-  revalidatePath("/notificaciones");
+  revalidatePath(getNotificationsPath(role));
   return { success: true, link: result.link };
 }
 
-export async function marcarTodasLeidas(): Promise<ActionResult> {
-  const userId = await getBuyerId();
+export async function marcarTodasLeidas(
+  role: NotificationRole,
+): Promise<ActionResult> {
+  const userId = await getUserIdForRole(role);
   if (!userId) {
     return {
       success: false,
-      error: "Inicia sesión con una cuenta de comprador.",
+      error: "No tienes autorización para modificar estas notificaciones.",
     };
   }
 
@@ -91,18 +102,19 @@ export async function marcarTodasLeidas(): Promise<ActionResult> {
     where: { userId, isRead: false },
     data: { isRead: true },
   });
-  revalidatePath("/notificaciones");
+  revalidatePath(getNotificationsPath(role));
   return { success: true };
 }
 
 export async function eliminarNotificacion(
   notificationId: string,
+  role: NotificationRole,
 ): Promise<ActionResult> {
-  const userId = await getBuyerId();
+  const userId = await getUserIdForRole(role);
   if (!userId) {
     return {
       success: false,
-      error: "Inicia sesión con una cuenta de comprador.",
+      error: "No tienes autorización para modificar estas notificaciones.",
     };
   }
   if (typeof notificationId !== "string" || !notificationId.trim()) {
@@ -119,6 +131,6 @@ export async function eliminarNotificacion(
     };
   }
 
-  revalidatePath("/notificaciones");
+  revalidatePath(getNotificationsPath(role));
   return { success: true };
 }
