@@ -165,6 +165,138 @@ table { width: 100%; border-collapse: collapse; min-width: 600px; }
 th { background: #F9FAFB; padding: 15px; text-align: left; color: var(--color-sidebar); }
 td { padding: 15px; border-top: 1px solid var(--color-borde); }
 
+/* --- VENTAS MAYOREO --- */
+.sales-empty {
+    margin-top: 20px;
+    color: var(--color-texto-suave);
+    text-align: center;
+}
+
+.sales-orders-table { min-width: 1000px; }
+.sales-row-actions { display: grid; min-width: 150px; gap: 8px; }
+.sales-row-actions button,
+.sales-form-actions button {
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sales-details-button {
+    border: 1px solid var(--color-borde);
+    background: var(--color-blanco);
+    color: var(--color-texto-oscuro);
+}
+
+.sales-advance-button {
+    border: 1px solid var(--color-naranja-primario);
+    background: var(--color-naranja-primario);
+    color: var(--color-blanco);
+}
+
+.sales-advance-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.sales-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sales-status-confirmed { background: #e8f0ff; color: #223f6e; }
+.sales-status-processing { background: #fff1df; color: #ad6412; }
+.sales-status-shipped,
+.sales-status-delivered { background: #e8f5e9; color: #388e3c; }
+.sales-delivered { color: #388e3c; font-size: 0.82rem; font-weight: 700; }
+
+.sales-details-row > td {
+    padding: 0;
+    background: #fafaff;
+}
+
+.sales-order-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.sales-order-details h3 {
+    margin: 0 0 12px;
+    color: var(--color-texto-oscuro);
+    font-size: 0.98rem;
+}
+
+.sales-items {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sales-items li {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--color-borde);
+    font-size: 0.84rem;
+}
+
+.sales-items img,
+.sales-image-placeholder {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 8px;
+    background: #f0f1f8;
+    object-fit: cover;
+}
+
+.sales-item-title {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.sales-shipping-info address {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+    color: var(--color-texto-suave);
+    font-size: 0.88rem;
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.sales-shipping-info p { margin: 7px 0; font-size: 0.86rem; overflow-wrap: anywhere; }
+.sales-shipping-form { display: grid; gap: 10px; }
+.sales-shipping-form label { display: grid; gap: 5px; font-size: 0.84rem; font-weight: 600; }
+.sales-shipping-form input {
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.sales-form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sales-feedback { grid-column: 1 / -1; color: #388e5a; font-size: 0.88rem; }
+.sales-feedback-error { color: #b42318; }
+
 /* --- 8. ANIMACIONES --- */
 .fade-in { animation: fadeIn 0.4s ease-out; }
 @keyframes fadeIn {
@@ -230,4 +362,9 @@ td { padding: 15px; border-top: 1px solid var(--color-borde); }
         border: none !important;
         padding: 5px;
     }
+}
+
+@media (max-width: 680px) {
+    .sales-order-details { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .sales-feedback { grid-column: auto; }
 }
