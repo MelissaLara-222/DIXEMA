@@ -3,10 +3,7 @@
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { logoutUser } from "@/actions/auth";
-import {
-  actualizarStock,
-  eliminarProducto,
-} from "@/actions/productos";
+import { actualizarStock, eliminarProducto } from "@/actions/productos";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -68,7 +65,9 @@ export default function GestionProductoClient({
         return;
       }
 
-      setProductos((actuales) => actuales.filter((producto) => producto.id !== id));
+      setProductos((actuales) =>
+        actuales.filter((producto) => producto.id !== id),
+      );
       setMensaje("Producto eliminado del catálogo.");
       router.refresh();
     } catch {
@@ -103,7 +102,10 @@ export default function GestionProductoClient({
           actual.id === producto.id ? { ...actual, stock } : actual,
         ),
       );
-      setStockEditado((actual) => ({ ...actual, [producto.id]: String(stock) }));
+      setStockEditado((actual) => ({
+        ...actual,
+        [producto.id]: String(stock),
+      }));
       setMensaje("Stock actualizado.");
       router.refresh();
     } catch {
@@ -206,7 +208,7 @@ export default function GestionProductoClient({
             <Bell size={20} />
             <span>Notificaciones</span>
           </Link>
-          <Link href="#" className="nav-item">
+          <Link href="/profile_proveedor" className="nav-item">
             <User size={20} />
             <span>Perfil</span>
           </Link>
@@ -345,7 +347,9 @@ export default function GestionProductoClient({
                 </div>
               );
             })}
-            {productos.length === 0 && <p>No tienes productos en tu catálogo.</p>}
+            {productos.length === 0 && (
+              <p>No tienes productos en tu catálogo.</p>
+            )}
           </div>
         </section>
       </main>

@@ -30,28 +30,30 @@ export default function DemoPaymentControls({
   };
 
   return (
-    <div className={styles.demoControls}>
-      <button
-        className={styles.approveButton}
-        type="button"
-        disabled={isSubmitting}
-        onClick={() => simulate("approved")}
-      >
-        Simular pago aprobado
-      </button>
-      <button
-        className={styles.rejectButton}
-        type="button"
-        disabled={isSubmitting}
-        onClick={() => simulate("rejected")}
-      >
-        Simular pago rechazado
-      </button>
-      {error && (
-        <p className={styles.demoError} role="alert">
-          {error}
-        </p>
-      )}
-    </div>
+    <section className={styles.demoPanel} aria-labelledby="demo-panel-title">
+      <h2 id="demo-panel-title">Panel de demostración</h2>
+      <p>Simula el resultado del pago para probar el flujo.</p>
+      <div className={styles.demoControls}>
+        <button
+          type="button"
+          disabled={isSubmitting}
+          onClick={() => simulate("approved")}
+        >
+          Simular pago aprobado
+        </button>
+        <button
+          type="button"
+          disabled={isSubmitting}
+          onClick={() => simulate("rejected")}
+        >
+          Simular pago rechazado
+        </button>
+        {error && (
+          <p className={styles.demoError} role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

@@ -1,124 +1,417 @@
-/* ===== CONTENEDOR ===== */
-
-.notificationscontainer {
-  padding: 30px 20px 50px;
+.page {
+  min-height: 100vh;
+  padding: 18px 20px 48px;
+  background: #fff;
+  color: #223f6e;
 }
 
-/* ===== HEADER ===== */
+.container {
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
 
-.notificationsheader {
+.header {
   display: flex;
+  min-height: 58px;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.backLink {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-top: 1px;
+  border-radius: 50%;
+  color: #ec802b;
+  text-decoration: none;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  background: #fff4ea;
+}
+
+.heading {
+  min-width: 0;
+}
+
+.heading h1 {
+  margin: 0;
+  color: #ec802b;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.headingUnderline {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: 3px;
+  margin-top: 11px;
+  background: #ec802b;
+}
+
+.intro {
+  margin-bottom: 22px;
+}
+
+.introTop {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
+  gap: 14px;
 }
 
-.titleleft {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.introTop h2 {
+  margin: 0;
+  color: #223f6e;
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
-.titleleft h1 {
-  color: #e67e22;
-  font-size: 28px;
-  border-bottom: 4px solid #e6a86b;
-  padding-bottom: 5px;
-}
-
-.backicon {
-  font-size: 26px;
-  color: #e67e22;
+.markAllButton {
+  flex: 0 0 auto;
+  padding: 6px 0 6px 8px;
+  border: 0;
+  background: transparent;
+  color: #453d8e;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.headeravatar img {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #a2d2d2;
+.markAllButton:hover:not(:disabled),
+.markAllButton:focus-visible {
+  color: #ec802b;
 }
 
-/* ===== SUBTEXTO ===== */
-
-.notificationssubtitle {
-  margin: 20px 0 30px;
+.markAllButton:disabled {
+  color: #aaaab2;
+  cursor: not-allowed;
 }
 
-.notificationssubtitle h4 {
-  margin: 0;
-  font-weight: 600;
+.intro > p {
+  margin: 7px 0 0;
+  color: #737aa8;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
-.notificationssubtitle p {
-  margin-top: 5px;
-  color: #666;
-  font-size: 14px;
-}
-
-/* ===== TARJETAS ===== */
-
-.notificationcard {
-  background: white;
+.filters {
   display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.filterChip {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #f0eff5;
+  color: #453d8e;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterChip:hover,
+.filterChip:focus-visible {
+  outline: 2px solid rgba(69, 61, 142, 0.2);
+}
+
+.filterChipActive {
+  background: #453d8e;
+  color: #fff;
+}
+
+.notificationList {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notificationCard {
+  display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 15px;
-  padding: 15px;
-  margin-bottom: 18px;
-  border-radius: 15px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  gap: 4px;
+  padding: 11px 10px 11px 12px;
+  border: 1px solid #e4e4e9;
+  border-radius: 17px;
+  box-shadow: 0 3px 8px rgba(34, 63, 110, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.unread {
+  border-color: rgba(236, 128, 43, 0.45);
+  background: #fff9f4;
+}
+
+.read {
+  border-color: #e5e5e9;
+  background: #f5f5f6;
+}
+
+.notificationMain {
+  display: grid;
+  min-width: 0;
+  min-height: 62px;
+  flex: 1;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  grid-template-areas: "icon content date";
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notificationMain:disabled {
+  cursor: wait;
+}
+
+.iconCircle {
   position: relative;
-  transition: 0.3s;
-}
-
-.notificationcard:hover {
-  transform: translateY(-3px);
-}
-
-/* icono circular */
-
-.iconcircle {
-  width: 50px;
-  height: 50px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  grid-area: icon;
+  place-items: center;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 22px;
+  color: #fff;
 }
 
-.pink {
-  background: #e4bff7;
+.orderIcon,
+.otherIcon {
+  background: #453d8e;
 }
 
-.lila {
-  background: #c5bff7;
+.messageIcon {
+  background: #9a5bc4;
 }
 
-.dark {
-  background: #5e56ac;
+.unreadDot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #fff9f4;
+  border-radius: 50%;
+  background: #ec802b;
 }
 
-/* contenido */
-
-.notificationcontent h3 {
-  margin: 0;
-  font-size: 16px;
-  color: #333;
+.notificationContent {
+  display: grid;
+  min-width: 0;
+  grid-area: content;
+  gap: 4px;
 }
 
-.notificationcontent p {
-  margin: 5px 0 0;
-  font-size: 13px;
-  color: #777;
+.notificationTitle {
+  display: block;
+  overflow: hidden;
+  color: #453d8e;
+  font-size: 1rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* fecha */
+.notificationMessage {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #737aa8;
+  font-size: 0.91rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 
 .date {
+  grid-area: date;
+  align-self: center;
+  color: #737aa8;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.deleteButton {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #737aa8;
+  cursor: pointer;
+}
+
+.deleteButton:hover:not(:disabled),
+.deleteButton:focus-visible {
+  background: #f9eaea;
+  color: #b63d3d;
+}
+
+.deleteButton:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.emptyState {
+  display: grid;
+  min-height: 300px;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.emptyState > svg {
+  color: #b8b9c1;
+}
+
+.emptyState h2 {
+  margin: 0;
+  color: #453d8e;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.emptyState p,
+.emptyCategory {
+  margin: 0;
+  color: #737aa8;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.emptyCategory {
+  padding: 32px 12px;
+}
+
+.errorMessage {
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  border: 1px solid #efcccc;
+  border-radius: 10px;
+  background: #fff2f2;
+  color: #b63d3d;
+  line-height: 1.45;
+}
+
+.visuallyHidden {
   position: absolute;
-  right: 15px;
-  bottom: 12px;
-  font-size: 12px;
-  color: #aaa;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 14px 14px 36px;
+  }
+
+  .header {
+    gap: 11px;
+    margin-bottom: 25px;
+  }
+
+  .heading h1 {
+    font-size: 1.32rem;
+  }
+
+  .introTop {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .introTop h2 {
+    font-size: 1.08rem;
+  }
+
+  .markAllButton {
+    max-width: 150px;
+    padding-top: 2px;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .intro > p {
+    font-size: 0.9rem;
+  }
+
+  .filters {
+    gap: 7px;
+  }
+
+  .filterChip {
+    min-height: 38px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+  }
+
+  .notificationList {
+    gap: 10px;
+  }
+
+  .notificationCard {
+    gap: 2px;
+    padding: 10px 7px 10px 10px;
+  }
+
+  .notificationMain {
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas:
+      "icon content"
+      ". date";
+    gap: 6px 10px;
+  }
+
+  .date {
+    justify-self: end;
+    font-size: 0.74rem;
+  }
+
+  .notificationTitle {
+    font-size: 0.94rem;
+  }
+
+  .notificationMessage {
+    font-size: 0.84rem;
+  }
+
+  .deleteButton {
+    width: 31px;
+    height: 34px;
+  }
+
+  .emptyState {
+    min-height: 250px;
+    padding: 20px 8px;
+  }
 }
