@@ -108,7 +108,7 @@ function CodigoVerificacionForm() {
         <p className="resend-text">
           No he recibido un correo{" "}
           <Link
-            href={`/restablecer_contrasena?email=${encodeURIComponent(email)}`}
+            href={`/olvide_contrasena?email=${encodeURIComponent(email)}`}
           >
             volver a enviar
           </Link>

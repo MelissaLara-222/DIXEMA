@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { requestPasswordReset } from "@/actions/auth";
 import "./olvide_contrasena.css";
@@ -11,6 +11,11 @@ export default function OlvideContrasena() {
   const pathname = usePathname();
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    setEmail(new URLSearchParams(window.location.search).get("email") ?? "");
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -61,6 +66,8 @@ export default function OlvideContrasena() {
               id="email"
               name="email"
               placeholder="Ingresa tu correo"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
