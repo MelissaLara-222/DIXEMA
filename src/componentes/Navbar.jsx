@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Search, X } from "lucide-react";
 import { handleLogout } from "../app/actions";
 import { logoutUser } from "@/actions/auth";
 import Image from "next/image";
@@ -9,9 +12,54 @@ import styles from "../app/iniciousuarios/iniciousuarios.module.css";
 
 export default function Navbar({ onSearch }) {
   const { favorites } = useShop();
+  const pathname = usePathname();
+  const navRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+
+  const closePanels = () => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+  };
+
+  const handleSearchChange = (event) => {
+    const value = event.target.value;
+    setSearchValue(value);
+    onSearch?.(value);
+  };
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen && !searchOpen) return;
+
+    const handlePointerDown = (event) => {
+      if (!navRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setSearchOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen, searchOpen]);
 
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} ref={navRef}>
       {/* FILA SUPERIOR */}
       <div className={styles.navTop}>
         <div className={styles.navLeft}>
@@ -33,9 +81,14 @@ export default function Navbar({ onSearch }) {
               className={styles.searchInput}
               type="text"
               placeholder="Buscar productos..."
-              onChange={(e) => onSearch?.(e.target.value)}
+              value={searchValue}
+              onChange={handleSearchChange}
             />
-            <button type="button" className={styles.searchButton}>
+            <button
+              type="button"
+              className={styles.searchButton}
+              aria-label="Buscar productos"
+            >
               <i className="bx bx-search"></i>
             </button>
           </div>
@@ -86,10 +139,63 @@ export default function Navbar({ onSearch }) {
             </button>
           </div>
         </div>
+
+        <div className={styles.mobileControls}>
+          <button
+            type="button"
+            className={styles.mobileActionButton}
+            aria-label={searchOpen ? "Cerrar búsqueda" : "Abrir búsqueda"}
+            aria-expanded={searchOpen}
+            aria-controls="buyer-navbar-search"
+            onClick={() => {
+              setSearchOpen((isOpen) => !isOpen);
+              setMenuOpen(false);
+            }}
+          >
+            <Search size={22} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={styles.mobileActionButton}
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={menuOpen}
+            aria-controls="buyer-navbar-menu"
+            onClick={() => {
+              setMenuOpen((isOpen) => !isOpen);
+              setSearchOpen(false);
+            }}
+          >
+            {menuOpen ? (
+              <X size={24} aria-hidden="true" />
+            ) : (
+              <Menu size={24} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={styles.mobileSearchPanel}
+        id="buyer-navbar-search"
+        hidden={!searchOpen}
+      >
+        <input
+          className={styles.mobileSearchInput}
+          type="text"
+          placeholder="Buscar productos..."
+          value={searchValue}
+          onChange={handleSearchChange}
+        />
       </div>
 
       {/* FILA INFERIOR */}
-      <ul className={styles.navBottom}>
+      <ul
+        className={`${styles.navBottom} ${
+          menuOpen ? styles.navBottomOpen : ""
+        }`}
+        id="buyer-navbar-menu"
+        onClick={closePanels}
+      >
         <li>
           <Link href="/iniciousuarios" className={styles.navLink}>
             <i className="bx bx-home"></i> Inicio
@@ -109,10 +215,41 @@ export default function Navbar({ onSearch }) {
           </Link>
         </li>
 
+        <li className={styles.mobileOnlyNavItem}>
+          <Link
+            href="/favoritos"
+            className={styles.navLink}
+            style={{ position: "relative" }}
+          >
+            <i className="bx bx-heart"></i> Favoritos
+            {favorites.length > 0 && (
+              <span className={styles.mobileFavoriteBadge}>
+                {favorites.length}
+              </span>
+            )}
+          </Link>
+        </li>
+
+        <li className={styles.mobileOnlyNavItem}>
+          <Link href="/carrito" className={styles.navLink}>
+            <i className="bx bx-cart"></i> Mis compras
+          </Link>
+        </li>
+
         <li>
           <Link href="/categorias" className={styles.navLink}>
             <i className="bx bx-grid-alt"></i> Categorías
           </Link>
+        </li>
+
+        <li className={styles.mobileOnlyNavItem}>
+          <button
+            type="button"
+            className={`${styles.navLink} ${styles.mobileLogout}`}
+            onClick={() => logoutUser("/login_usuario")}
+          >
+            Cerrar Sesión
+          </button>
         </li>
       </ul>
     </nav>

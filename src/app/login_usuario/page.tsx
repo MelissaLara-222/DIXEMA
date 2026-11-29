@@ -117,7 +117,10 @@ export default function LoginUsuario() {
               <label>
                 <input type="checkbox" /> Recordar contraseña
               </label>
-              <Link href="/olvide_contrasena" className="forgot-link">
+              <Link
+                href="/olvide_contrasena?role=usuario"
+                className="forgot-link"
+              >
                 Olvidé mi contraseña
               </Link>
             </div>

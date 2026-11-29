@@ -589,16 +589,25 @@ export default function ProfileProveedorClient({
                     <small>Español · Próximamente</small>
                     <ChevronRight aria-hidden="true" />
                   </div>
-                  <Link className={styles.settingRow} href="/olvide_contrasena">
+                  <Link
+                    className={styles.settingRow}
+                    href="/olvide_contrasena?role=proveedor"
+                  >
                     <KeyRound aria-hidden="true" />
                     <span>Cambiar contraseña</span>
                     <ChevronRight aria-hidden="true" />
                   </Link>
-                  <Link className={styles.settingRow} href="/chat">
+                  <button
+                    className={styles.settingRow}
+                    type="button"
+                    onClick={() =>
+                      window.dispatchEvent(new Event("dixema:open-chat"))
+                    }
+                  >
                     <Headphones aria-hidden="true" />
                     <span>Ayuda &amp; Soporte</span>
                     <ChevronRight aria-hidden="true" />
-                  </Link>
+                  </button>
                   <button
                     className={`${styles.settingRow} ${styles.logoutRow}`}
                     type="button"

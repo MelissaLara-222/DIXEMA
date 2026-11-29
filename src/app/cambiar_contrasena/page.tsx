@@ -4,6 +4,10 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { updatePassword } from "@/actions/auth";
 import "./cambiar_contrasena.css";
+import {
+  getPasswordRecoveryLoginPath,
+  getPasswordRecoveryRole,
+} from "@/lib/password-recovery-role";
 
 // 1. CREAMOS UN COMPONENTE INTERNO CON LA LÓGICA
 function CambiarContrasenaForm() {
@@ -13,6 +17,7 @@ function CambiarContrasenaForm() {
   // Recuperamos los datos de la URL
   const email = searchParams.get("email") || "";
   const code = searchParams.get("code") || "";
+  const role = getPasswordRecoveryRole(searchParams.get("role"));
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -48,7 +53,7 @@ function CambiarContrasenaForm() {
       setLoading(false);
     } else {
       alert("¡Contraseña actualizada con éxito!");
-      router.push("/login_usuario");
+      router.push(getPasswordRecoveryLoginPath(role));
     }
   };
 
@@ -131,7 +136,7 @@ function CambiarContrasenaForm() {
           <button
             type="button"
             className="btn-discard"
-            onClick={() => router.push("/login_usuario")}
+            onClick={() => router.push(getPasswordRecoveryLoginPath(role))}
           >
             Cancelar
           </button>

@@ -336,6 +336,7 @@
 }
 
 .header-top {
+  position: static;
   min-height: 84px;
   margin-bottom: 22px;
   padding: 14px 18px;

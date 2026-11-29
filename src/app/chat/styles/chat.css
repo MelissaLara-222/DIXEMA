@@ -23,7 +23,7 @@
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 20px 45px rgba(249,115,22,0.35);
-  z-index: 999999 !important;
+  z-index: 120;
   transition: 0.3s;
 }
 
@@ -48,9 +48,9 @@
 /* ============================= */
 .chat-overlay {
   position: fixed;
-  bottom: 100px;
+  bottom: 96px;
   right: 24px;
-  z-index: 999999 !important;
+  z-index: 130;
 }
 
 /* ============================= */
@@ -58,10 +58,12 @@
 /* ============================= */
 .chat-window {
   position: fixed !important;
-  bottom: 100px;
+  bottom: 96px;
   right: 24px;
   width: 340px;
   height: 480px;
+  max-height: min(480px, calc(100dvh - 96px));
+  max-width: calc(100vw - 24px);
   background: rgba(255,255,255,0.9);
   border-radius: 22px;
   display: flex;
@@ -71,7 +73,7 @@
     0 30px 80px rgba(0,0,0,0.2),
     0 10px 25px rgba(0,0,0,0.1);
   backdrop-filter: blur(12px);
-  z-index: 999999 !important;
+  z-index: 130;
   animation: fadeInUp 0.25s ease;
   border: 1px solid rgba(255,255,255,0.4);
 }
@@ -195,9 +197,10 @@
 /* ============================= */
 @media (max-width: 480px) {
   .chat-window {
-    width: 90%;
-    right: 5%;
-    bottom: 90px;
+    width: min(340px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    right: 12px;
+    bottom: 96px;
   }
 }
 

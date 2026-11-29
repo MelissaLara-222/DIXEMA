@@ -105,7 +105,10 @@ export default function LoginProveedor() {
               <label>
                 <input type="checkbox" /> Recordar contraseña
               </label>
-              <Link href="/olvide_contrasena" className="forgot-link">
+              <Link
+                href="/olvide_contrasena?role=proveedor"
+                className="forgot-link"
+              >
                 Olvidé mi contraseña
               </Link>
             </div>

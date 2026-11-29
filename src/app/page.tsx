@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Navigation } from "swiper/modules";
@@ -10,9 +11,18 @@ import "swiper/css/navigation";
 import Image from "next/image";
 
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle("show-mobile-menu", mobileMenuOpen);
+    return () => document.body.classList.remove("show-mobile-menu");
+  }, [mobileMenuOpen]);
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
     <>
-      <header>
+      <header className="landing-header">
         <nav className="navbar">
           <Link href="#" className="nav-logo">
             <Image
@@ -25,34 +35,59 @@ export default function Home() {
             <h2 className="logo-text">DIXEMA</h2>
           </Link>
 
-          <ul className="nav-menu">
+          <button
+            id="menu-open-button"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="landing-nav-menu"
+            onClick={() => setMobileMenuOpen(true)}
+          >
+            <i className="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+
+          <ul className="nav-menu" id="landing-nav-menu">
             <li className="nav-item">
-              <a href="#" className="nav-link">
+              <button
+                id="menu-close-button"
+                type="button"
+                aria-label="Cerrar menú"
+                onClick={closeMobileMenu}
+              >
+                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li className="nav-item">
+              <a href="#" className="nav-link" onClick={closeMobileMenu}>
                 Inicio
               </a>
             </li>
             <li className="nav-item">
-              <a href="#about" className="nav-link">
+              <a href="#about" className="nav-link" onClick={closeMobileMenu}>
                 ¿Quiénes somos?
               </a>
             </li>
             <li className="nav-item">
-              <a href="#skills" className="nav-link">
+              <a href="#skills" className="nav-link" onClick={closeMobileMenu}>
                 Filosofía
               </a>
             </li>
             <li className="nav-item">
-              <a href="#testimonials" className="nav-link">
+              <a
+                href="#testimonials"
+                className="nav-link"
+                onClick={closeMobileMenu}
+              >
                 Testimonios
               </a>
             </li>
             <li className="nav-item">
-              <a href="#gallery" className="nav-link">
+              <a href="#gallery" className="nav-link" onClick={closeMobileMenu}>
                 Galería
               </a>
             </li>
             <li className="nav-item">
-              <a href="#contact" className="nav-link">
+              <a href="#contact" className="nav-link" onClick={closeMobileMenu}>
                 Contáctanos
               </a>
             </li>

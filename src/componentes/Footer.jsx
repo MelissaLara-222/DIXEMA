@@ -11,17 +11,38 @@ export default function Footer() {
 
           <ul className={styles.secondaryLinks}>
             <li>
-              <Link href="/terminos" className={styles.secondaryLink}>
+              <Link
+                href="#"
+                className={styles.secondaryLink}
+                aria-disabled="true"
+                tabIndex={-1}
+                style={{ opacity: 0.5, cursor: "not-allowed" }}
+                onClick={(event) => event.preventDefault()}
+              >
                 Términos y condiciones
               </Link>
             </li>
             <li>
-              <Link href="/privacidad" className={styles.secondaryLink}>
+              <Link
+                href="#"
+                className={styles.secondaryLink}
+                aria-disabled="true"
+                tabIndex={-1}
+                style={{ opacity: 0.5, cursor: "not-allowed" }}
+                onClick={(event) => event.preventDefault()}
+              >
                 Privacidad
               </Link>
             </li>
             <li>
-              <Link href="/acerca" className={styles.secondaryLink}>
+              <Link
+                href="#"
+                className={styles.secondaryLink}
+                aria-disabled="true"
+                tabIndex={-1}
+                style={{ opacity: 0.5, cursor: "not-allowed" }}
+                onClick={(event) => event.preventDefault()}
+              >
                 Acerca de Dixema
               </Link>
             </li>
@@ -61,17 +82,38 @@ export default function Footer() {
             </Link>
           </li>
           <li>
-            <Link href="/productos" className={styles.footerBottomLink}>
+            <Link
+              href="#"
+              className={styles.footerBottomLink}
+              aria-disabled="true"
+              tabIndex={-1}
+              style={{ opacity: 0.5, cursor: "not-allowed" }}
+              onClick={(event) => event.preventDefault()}
+            >
               Productos
             </Link>
           </li>
           <li>
-            <Link href="/filosofia" className={styles.footerBottomLink}>
+            <Link
+              href="#"
+              className={styles.footerBottomLink}
+              aria-disabled="true"
+              tabIndex={-1}
+              style={{ opacity: 0.5, cursor: "not-allowed" }}
+              onClick={(event) => event.preventDefault()}
+            >
               Filosofía
             </Link>
           </li>
           <li>
-            <Link href="/about" className={styles.footerBottomLink}>
+            <Link
+              href="#"
+              className={styles.footerBottomLink}
+              aria-disabled="true"
+              tabIndex={-1}
+              style={{ opacity: 0.5, cursor: "not-allowed" }}
+              onClick={(event) => event.preventDefault()}
+            >
               About
             </Link>
           </li>

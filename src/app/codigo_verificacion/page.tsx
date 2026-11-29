@@ -5,11 +5,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { verifyPasswordResetCode } from "@/actions/auth";
 import Link from "next/link";
 import "./codigo_verificacion.css";
+import { getPasswordRecoveryRole } from "@/lib/password-recovery-role";
 
 function CodigoVerificacionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const email = searchParams.get("email") || "";
+  const role = getPasswordRecoveryRole(searchParams.get("role"));
 
   // Regresamos a 6 dígitos
   const [code, setCode] = useState(["", "", "", "", "", ""]);
@@ -38,7 +40,7 @@ function CodigoVerificacionForm() {
       setError(res.error);
     } else {
       router.push(
-        `/cambiar_contrasena?email=${encodeURIComponent(email)}&code=${fullCode}`,
+        `/cambiar_contrasena?email=${encodeURIComponent(email)}&code=${fullCode}&role=${role}`,
       );
     }
   };
@@ -108,7 +110,7 @@ function CodigoVerificacionForm() {
         <p className="resend-text">
           No he recibido un correo{" "}
           <Link
-            href={`/olvide_contrasena?email=${encodeURIComponent(email)}`}
+            href={`/olvide_contrasena?email=${encodeURIComponent(email)}&role=${role}`}
           >
             volver a enviar
           </Link>

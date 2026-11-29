@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSession, deleteSession } from "@/lib/session";
+import { getPasswordRecoveryRole } from "@/lib/password-recovery-role";
 
 // ==========================================
 // 1. REGISTRO DE COMPRADOR (BUYER)
@@ -220,6 +221,10 @@ function getResend() {
 
 export async function requestPasswordReset(formData: FormData) {
   const email = formData.get("email") as string;
+  const roleValue = formData.get("role");
+  const role = getPasswordRecoveryRole(
+    typeof roleValue === "string" ? roleValue : null,
+  );
 
   if (!email) {
     return { error: "El correo electrónico es requerido." };
@@ -271,7 +276,9 @@ export async function requestPasswordReset(formData: FormData) {
   }
 
   // 4. Redirigir a la vista del código pasando el email como query param
-  redirect(`/codigo_verificacion?email=${encodeURIComponent(email)}`);
+  redirect(
+    `/codigo_verificacion?email=${encodeURIComponent(email)}&role=${role}`,
+  );
 }
 // ==========================================
 // 6. CODIGO DE VERIFICACIÓN

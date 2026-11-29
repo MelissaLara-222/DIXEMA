@@ -708,7 +708,7 @@ export default function PerfilUsuarioClient({
                     <span>Solicita un enlace de recuperación para tu correo.</span>
                   </div>
                   <Link
-                    href={`/olvide_contrasena?email=${encodeURIComponent(initialData.user.email)}`}
+                    href={`/olvide_contrasena?email=${encodeURIComponent(initialData.user.email)}&role=usuario`}
                     aria-label="Cambiar contraseña"
                   >
                     <ChevronRight aria-hidden="true" />
@@ -779,7 +779,13 @@ export default function PerfilUsuarioClient({
                     </span>
                     <ChevronRight aria-hidden="true" />
                   </div>
-                  <Link className={styles.settingRow} href="/chat">
+                  <button
+                    className={styles.settingRow}
+                    type="button"
+                    onClick={() =>
+                      window.dispatchEvent(new Event("dixema:open-chat"))
+                    }
+                  >
                     <span className={styles.settingIcon}>
                       <Headphones aria-hidden="true" />
                     </span>
@@ -787,7 +793,7 @@ export default function PerfilUsuarioClient({
                       <strong>Ayuda &amp; Soporte</strong>
                     </span>
                     <ChevronRight aria-hidden="true" />
-                  </Link>
+                  </button>
                   <button
                     className={`${styles.settingRow} ${styles.logoutRow}`}
                     type="button"

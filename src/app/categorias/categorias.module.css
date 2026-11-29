@@ -29,7 +29,8 @@
 }
 
 .productCategory {
-  width: 320px;
+  width: 100%;
+  max-width: 320px;
   height: 100px;
   overflow: hidden;
   display: flex;
@@ -385,6 +386,169 @@
   border: 1px solid #ff5733;
   margin: 3px;
   font-size: 0.8rem;
+}
+
+@media (max-width: 1023px) {
+  .productCategoryContainer {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .sectionCategoryText {
+    margin: 24px 0 16px;
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .productCategoryWrapper {
+    box-sizing: border-box;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 10px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .productCategory {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: 0 0 min(82%, 280px);
+    margin-bottom: 0;
+  }
+
+  .productCategoryImageSection {
+    box-sizing: border-box;
+    width: 84px;
+    flex: 0 0 84px;
+    padding: 8px;
+  }
+
+  .productCategoryDescSection {
+    min-width: 0;
+    padding-left: 12px;
+  }
+
+  .productCategoryType,
+  .productCategoryNumber {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .products {
+    padding: 24px 12px;
+  }
+
+  .productsGrid {
+    box-sizing: border-box;
+    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+    justify-items: stretch;
+  }
+
+  .pCard {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pCardContent {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .pCardTitle {
+    font-size: 1rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .pCardFooter {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pCardPrice {
+    min-width: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .modalOverlay {
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  .pillModal {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    height: auto;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 24px;
+    overscroll-behavior: contain;
+  }
+
+  .modalGallery {
+    box-sizing: border-box;
+    width: 100%;
+    height: min(30dvh, 220px);
+    min-height: 150px;
+    flex: 0 0 auto;
+  }
+
+  .modalGallery img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  .slide {
+    box-sizing: border-box;
+    padding: 12px;
+  }
+
+  .slide img {
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .modalInfo {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding: 18px 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .modalInfo h2,
+  .modalInfo h3,
+  .modalInfo p,
+  .specPill {
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .btnClosePill {
+    top: 8px;
+    right: 8px;
+  }
 }
 
 .btnp {

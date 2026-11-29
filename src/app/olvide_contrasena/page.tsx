@@ -1,21 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { requestPasswordReset } from "@/actions/auth";
 import "./olvide_contrasena.css";
 import Link from "next/link";
+import {
+  getPasswordRecoveryLoginPath,
+  getPasswordRecoveryRole,
+} from "@/lib/password-recovery-role";
 
-export default function OlvideContrasena() {
+function OlvideContrasenaForm() {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const emailParam = searchParams.get("email") ?? "";
+  const role = getPasswordRecoveryRole(searchParams.get("role"));
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(emailParam);
 
   useEffect(() => {
-    setEmail(new URLSearchParams(window.location.search).get("email") ?? "");
-  }, []);
+    setEmail(emailParam);
+  }, [emailParam]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -59,6 +66,7 @@ export default function OlvideContrasena() {
         )}
 
         <form onSubmit={handleSubmit}>
+          <input type="hidden" name="role" value={role} />
           <div className="input-group">
             <label htmlFor="email">Email</label>
             <input
@@ -77,10 +85,21 @@ export default function OlvideContrasena() {
           </button>
         </form>
 
-        <Link href="/login_proveedor" className="back-to-login">
+        <Link
+          href={getPasswordRecoveryLoginPath(role)}
+          className="back-to-login"
+        >
           Regresar al login
         </Link>
       </div>
     </div>
+  );
+}
+
+export default function OlvideContrasena() {
+  return (
+    <Suspense fallback={<div className="background-dots">Cargando...</div>}>
+      <OlvideContrasenaForm />
+    </Suspense>
   );
 }

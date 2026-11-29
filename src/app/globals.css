@@ -73,7 +73,7 @@ section .section-title::after {
   border-radius: var(--border-radius-s);
 }
 /* Navbar styling */
-header {
+.landing-header {
   z-index: 5;
   width: 100%;
   position: fixed;
@@ -84,7 +84,7 @@ header {
     var(--light-pink-color) 150%
   );
 }
-header .navbar {
+.landing-header .navbar {
   display: flex;
   padding: 5px;
   align-items: center;
@@ -431,7 +431,7 @@ header .navbar {
   body.show-mobile-menu {
     overflow: hidden;
   }
-  body.show-mobile-menu header::before {
+  body.show-mobile-menu .landing-header::before {
     content: "";
     content: "";
     position: fixed;
@@ -445,12 +445,19 @@ header .navbar {
   .navbar :is(#menu-open-button, #menu-close-button) {
     font-size: var(--font-size-l);
     display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
   }
   .navbar :is(#menu-open-button, #menu-close-button):hover {
     color: var(--secondary-color) !important;
   }
   .navbar #menu-open-button {
     color: #fff;
+  }
+  .navbar #menu-close-button {
+    color: var(--dark-color);
   }
   .navbar .nav-menu #menu-close-button {
     position: absolute;
