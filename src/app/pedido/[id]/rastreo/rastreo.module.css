@@ -1,0 +1,223 @@
+.page {
+  min-height: 100vh;
+  background: #f5f5fa;
+  color: #223f6e;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 56px;
+  background: #fff;
+}
+
+.header h1 {
+  margin: 0;
+  color: #453d8e;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.backLink {
+  position: absolute;
+  left: max(16px, calc((100vw - 720px) / 2));
+  display: flex;
+  align-items: center;
+  color: #ec802b;
+}
+
+.content {
+  display: grid;
+  width: min(calc(100% - 32px), 720px);
+  gap: 16px;
+  margin: 24px auto 40px;
+}
+
+.card {
+  min-width: 0;
+  padding: 18px 16px;
+  border: 1px solid #ec802b;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  color: #453d8e;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.shippingInfo {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+}
+
+.shippingInfo > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.9rem;
+}
+
+.shippingInfo dt {
+  color: #777986;
+}
+
+.shippingInfo dd {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #223f6e;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.trackingValue {
+  justify-content: flex-end;
+}
+
+.copyButton {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dedee6;
+  border-radius: 8px;
+  background: #fff;
+  color: #453d8e;
+  cursor: pointer;
+}
+
+.copyMessage {
+  margin: 12px 0 0;
+  color: #388e5a;
+  font-size: 0.88rem;
+}
+
+.timelineCard {
+  padding-bottom: 20px;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 14px;
+  width: 2px;
+  background: #dedee6;
+  content: "";
+}
+
+.step {
+  position: relative;
+  display: grid;
+  min-height: 66px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.stepCircle {
+  z-index: 1;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.complete {
+  background: #388e5a;
+  color: #fff;
+}
+
+.current {
+  background: #ec802b;
+  color: #fff;
+}
+
+.future {
+  background: #c9cbd2;
+  color: #fff;
+}
+
+.stepContent {
+  min-width: 0;
+  padding: 5px 0 12px;
+}
+
+.stepHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #223f6e;
+}
+
+.currentLabel {
+  color: #ec802b;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.stepDate {
+  display: block;
+  margin-top: 5px;
+  color: #777986;
+  font-size: 0.78rem;
+}
+
+.cancelled {
+  margin: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f0f0f3;
+  color: #777986;
+  font-weight: 700;
+}
+
+.secondaryButton {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid #dedee6;
+  border-radius: 12px;
+  background: #fff;
+  color: #453d8e;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (max-width: 420px) {
+  .header h1 {
+    font-size: 1.15rem;
+  }
+
+  .shippingInfo > div {
+    font-size: 0.82rem;
+  }
+}

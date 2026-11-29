@@ -146,6 +146,21 @@
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 }
 
+.myOrdersLink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #777986;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.myOrdersLink strong {
+  color: #453d8e;
+}
+
 .orderItem {
   display: flex;
   gap: 15px;

@@ -1,0 +1,275 @@
+.page {
+  min-height: 100vh;
+  background: #f5f5fa;
+  color: #223f6e;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 56px;
+  background: #fff;
+}
+
+.header h1 {
+  margin: 0;
+  color: #453d8e;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.backLink {
+  position: absolute;
+  left: max(16px, calc((100vw - 720px) / 2));
+  display: flex;
+  align-items: center;
+  color: #ec802b;
+}
+
+.card {
+  width: min(calc(100% - 32px), 520px);
+  margin: 24px auto 40px;
+  padding: 24px 20px;
+  border: 1px solid #ec802b;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.statusBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.statusIcon {
+  color: #ec802b;
+}
+
+.statusBlock h2 {
+  margin: 0 0 12px;
+  color: #453d8e;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.cancelled {
+  margin: 0 0 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #efeff2;
+  color: #777986;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #453d8e;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.divider {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid #e6e6ec;
+}
+
+.summary {
+  margin: 0;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  font-size: 0.9rem;
+}
+
+.summaryRow dt {
+  color: #777986;
+}
+
+.summaryRow dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+  color: #223f6e;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.demoBadge {
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: #fff1e5;
+  color: #b95811;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.totalRow {
+  margin-top: 5px;
+  padding-top: 12px;
+  border-top: 1px solid #e6e6ec;
+  color: #453d8e;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.totalRow dt,
+.totalRow dd {
+  color: #453d8e;
+  font-weight: 800;
+}
+
+.section {
+  margin-top: 22px;
+}
+
+.section h3 {
+  margin: 0 0 10px;
+  color: #453d8e;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.items {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ededf1;
+}
+
+.item img {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 8px;
+  background: #f5f5fa;
+  object-fit: cover;
+}
+
+.itemInfo {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.itemInfo span {
+  color: #777986;
+}
+
+.itemSubtotal {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.address {
+  display: grid;
+  gap: 4px;
+  color: #777986;
+  font-size: 0.88rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primaryButton {
+  border: 1px solid #ec802b;
+  background: #ec802b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.secondaryButton {
+  border: 1px solid #dedee6;
+  background: #fff;
+  color: #453d8e;
+  cursor: pointer;
+}
+
+.secondaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.secondaryButton span {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.copyMessage {
+  margin: 0;
+  color: #388e5a;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 20px 14px;
+  }
+
+  .header h1 {
+    font-size: 1.15rem;
+  }
+
+  .summaryRow {
+    font-size: 0.82rem;
+  }
+}

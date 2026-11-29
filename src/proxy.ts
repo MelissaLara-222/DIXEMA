@@ -21,6 +21,8 @@ const protectedBuyerRoutes = [
   "/iniciousuarios",
   "/categorias",
   "/mis-compras",
+  "/mis_pedidos",
+  "/pedido",
 ];
 const protectedSellerRoutes = [
   "/nuevo_producto",
@@ -110,6 +112,8 @@ export const config = {
     "/iniciousuarios/:path*",
     "/categorias/:path*",
     "/mis-compras/:path*",
+    "/mis_pedidos/:path*",
+    "/pedido/:path*",
     "/nuevo_producto/:path*",
     "/gestion_producto/:path*",
     "/dashboard/:path*",

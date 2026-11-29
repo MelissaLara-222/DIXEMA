@@ -8,23 +8,6 @@ import styles from "./perfilusuario.module.css";
 export default function ProfilePage() {
   const router = useRouter();
 
-  const orders = [
-    {
-      id: 1,
-      name: "Sandalias",
-      provider: "(proveedor x)",
-      status: "En proceso de envío",
-      iconColor: "#27ae60",
-    },
-    {
-      id: 2,
-      name: "Laptop profesional",
-      provider: "(proveedor xx)",
-      status: "Transacción completada con éxito",
-      iconColor: "#f1c40f",
-    },
-  ];
-
   return (
     <>
       <Navbar onSearch={() => {}} />
@@ -78,18 +61,10 @@ export default function ProfilePage() {
         <div className={styles.ordersCard}>
           <h3 className={styles.cardTitle}>Mis pedidos</h3>
           <hr className={styles.divider} />
-
-          {orders.map((order) => (
-            <div key={order.id} className={styles.orderItem}>
-              <span style={{ color: order.iconColor }}>★</span>
-
-              <div className={styles.orderInfo}>
-                <h4>{order.name}</h4>
-                <p className={styles.provider}>{order.provider}</p>
-                <p className={styles.status}>{order.status}</p>
-              </div>
-            </div>
-          ))}
+          <Link href="/mis_pedidos" className={styles.myOrdersLink}>
+            Consulta tus pedidos, su estado y los comprobantes de compra.
+            <strong>Ver mis pedidos →</strong>
+          </Link>
         </div>
       </div>
     </>

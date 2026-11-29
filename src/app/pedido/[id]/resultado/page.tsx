@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import Link from "next/link";
 import { getSession } from "@/lib/session";
 import prisma from "@/lib/prisma";
 import { getPaymentMode } from "@/lib/payment-mode";
@@ -80,7 +81,12 @@ export default async function ResultadoPedidoPage({
         {paymentMode === "mercadopago" && result === "pending" && (
           <ResultRefresh />
         )}
-        <a className={styles.link} href="/perfilusuario">
+        {result === "approved" && (
+          <Link className={styles.receiptLink} href={`/pedido/${id}`}>
+            Ver comprobante
+          </Link>
+        )}
+        <a className={styles.link} href="/mis_pedidos">
           Volver a mis pedidos
         </a>
       </section>
