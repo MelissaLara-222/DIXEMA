@@ -207,7 +207,16 @@ export async function logoutUser(redirectTo: string = "/login_usuario") {
 // ==========================================
 // 5. OLVIDAR CONTRASEÑA
 // ==========================================
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      "No se puede enviar el correo: falta configurar RESEND_API_KEY.",
+    );
+  }
+
+  return new Resend(apiKey);
+}
 
 export async function requestPasswordReset(formData: FormData) {
   const email = formData.get("email") as string;
@@ -241,7 +250,7 @@ export async function requestPasswordReset(formData: FormData) {
 
     // 3. Enviar el correo electrónico con Resend
     try {
-      await resend.emails.send({
+      await getResend().emails.send({
         from: "Dixema <onboarding@resend.dev>",
         to: email,
         subject: "Tu código de verificación - Dixema",
