@@ -20,6 +20,7 @@ import {
   type CheckoutAddressInput,
   type CheckoutData,
 } from "@/actions/checkout";
+import type { PaymentMode } from "@/lib/payment-mode";
 
 const RFC_PATTERN = /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/;
 
@@ -56,8 +57,10 @@ function formatPrice(amount: number) {
 
 export default function CheckoutClient({
   initialData,
+  paymentMode,
 }: {
   initialData: CheckoutData;
+  paymentMode: PaymentMode;
 }) {
   const [searchTerm, setSearchTerm] = useState("");
   const router = useRouter();
@@ -191,6 +194,12 @@ export default function CheckoutClient({
           </div>
           <span className="header-spacer" aria-hidden="true" />
         </header>
+
+        {paymentMode === "demo" && (
+          <p className="demo-payment-notice" role="status">
+            Modo demostración: no se realiza ningún cobro
+          </p>
+        )}
 
         <form className="checkout-form" onSubmit={handleSubmit}>
           <div className="grid-checkout">
@@ -427,9 +436,15 @@ export default function CheckoutClient({
                 <div className="payment-option">
                   <CreditCard aria-hidden="true" />
                   <div>
-                    <strong>Mercado Pago</strong>
+                    <strong>
+                      {paymentMode === "demo"
+                        ? "Modo demostración"
+                        : "Mercado Pago"}
+                    </strong>
                     <p>
-                      Completarás el pago en la página segura de Mercado Pago.
+                      {paymentMode === "demo"
+                        ? "Podrás simular el resultado del pago sin realizar un cobro."
+                        : "Completarás el pago en la página segura de Mercado Pago."}
                     </p>
                   </div>
                 </div>
@@ -509,7 +524,10 @@ export default function CheckoutClient({
                   <p>
                     Los datos de entrega y, si solicitas factura, tu RFC se
                     utilizarán para gestionar este pedido. Esta pantalla crea un
-                    pedido pendiente; el pago se completa en Mercado Pago.
+                    pedido pendiente
+                    {paymentMode === "demo"
+                      ? " para simular su resultado."
+                      : "; el pago se completa en Mercado Pago."}
                   </p>
                 </details>
                 <button
@@ -521,7 +539,13 @@ export default function CheckoutClient({
                     firstLineError !== undefined
                   }
                 >
-                  {isSaving ? "Conectando con Mercado Pago..." : "Pagar con Mercado Pago"}
+                  {isSaving
+                    ? paymentMode === "demo"
+                      ? "Creando pedido..."
+                      : "Conectando con Mercado Pago..."
+                    : paymentMode === "demo"
+                      ? "Continuar en modo demostración"
+                      : "Pagar con Mercado Pago"}
                 </button>
               </section>
             </aside>

@@ -1,6 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import prisma from "@/lib/prisma";
+import { getPaymentMode } from "@/lib/payment-mode";
+import DemoPaymentControls from "./demo-payment-controls";
 import ResultRefresh from "./result-refresh";
 import styles from "./resultado.module.css";
 
@@ -10,6 +12,7 @@ export default async function ResultadoPedidoPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const paymentMode = getPaymentMode();
   const session = await getSession();
   if (!session || session.role !== "BUYER") redirect("/login_usuario");
 
@@ -44,12 +47,16 @@ export default async function ResultadoPedidoPage({
     pending: {
       title: "Pago pendiente",
       description:
-        "Estamos esperando la confirmación de Mercado Pago. Esta página se actualizará automáticamente.",
+        paymentMode === "demo"
+          ? "El pedido sigue pendiente. Elige un resultado de demostración."
+          : "Estamos esperando la confirmación de Mercado Pago. Esta página se actualizará automáticamente.",
     },
     rejected: {
       title: "Pago rechazado",
       description:
-        "Mercado Pago no aprobó el pago. Puedes volver a intentarlo desde tu carrito.",
+        paymentMode === "demo"
+          ? "El pedido permanece pendiente; puedes simular otro resultado."
+          : "Mercado Pago no aprobó el pago. Puedes volver a intentarlo desde tu carrito.",
     },
   } as const;
   const message = messages[result];
@@ -62,7 +69,17 @@ export default async function ResultadoPedidoPage({
         </span>
         <h1>{message.title}</h1>
         <p>{message.description}</p>
-        {result === "pending" && <ResultRefresh />}
+        {paymentMode === "demo" && (
+          <p className={styles.demoNotice}>
+            Modo demostración: no se realiza ningún cobro
+          </p>
+        )}
+        {paymentMode === "demo" && order.status === "PENDING" && (
+          <DemoPaymentControls orderId={id} />
+        )}
+        {paymentMode === "mercadopago" && result === "pending" && (
+          <ResultRefresh />
+        )}
         <a className={styles.link} href="/perfilusuario">
           Volver a mis pedidos
         </a>

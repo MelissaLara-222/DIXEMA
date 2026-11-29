@@ -37,6 +37,18 @@
   padding-top: 20px;
 }
 
+.demo-payment-notice {
+  max-width: 850px;
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  border: 1px solid #e8a860;
+  border-radius: 12px;
+  background: #fff3e2;
+  color: #704515;
+  font-weight: 700;
+  text-align: center;
+}
+
 /* CABECERA */
 .header-top {
   width: 100%;

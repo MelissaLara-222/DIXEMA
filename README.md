@@ -7,6 +7,11 @@ The checkout uses Mercado Pago's Orders API and the official Node.js SDK. Config
 Use an application test access token and the webhook signing secret configured
 for that application. Never expose the access token in client-side code.
 
+Set `PAYMENT_MODE=demo` to create orders without calling Mercado Pago and simulate
+approved or rejected results from the order result page. Rejected simulations
+leave the order pending. Set `PAYMENT_MODE=mercadopago` (the default when the
+variable is missing or invalid) to use the standard Mercado Pago checkout.
+
 For local testing:
 
 1. Create a Mercado Pago application and copy its **test** Access Token.

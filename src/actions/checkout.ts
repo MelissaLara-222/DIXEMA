@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { getAppUrl, getMercadoPagoOrderClient } from "@/lib/mercadopago";
+import { getPaymentMode } from "@/lib/payment-mode";
+import { confirmarPedido } from "@/lib/orders";
 import { getSession } from "@/lib/session";
 
 const RFC_PATTERN = /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/;
@@ -403,7 +405,8 @@ export async function crearPedido(
         totalAmount: totals.totalAmount,
         requiresInvoice: request.requiresInvoice,
         rfc: request.requiresInvoice ? rfc : null,
-        paymentMethod: "MERCADO_PAGO",
+        paymentMethod:
+          getPaymentMode() === "demo" ? "Demostración" : "MERCADO_PAGO",
         items: {
           create: cart.items.map((item, index) => ({
             productId: item.productId,
@@ -432,6 +435,16 @@ export async function crearPedido(
   });
 
   if (!result.success) return result;
+
+  if (getPaymentMode() === "demo") {
+    revalidatePath("/forma_de_pago");
+    return {
+      success: true,
+      orderId: result.orderId,
+      orderNumber: result.orderNumber,
+      checkoutUrl: `/pedido/${result.orderId}/resultado`,
+    };
+  }
 
   try {
     const appUrl = getAppUrl();
@@ -511,4 +524,80 @@ export async function crearPedido(
         "No se pudo iniciar el pago en Mercado Pago. El pedido quedó pendiente; contacta soporte antes de volver a intentarlo.",
     };
   }
+}
+
+export async function simularPago(
+  orderId: string,
+  outcome: "approved" | "rejected",
+): Promise<{ success: true } | { success: false; error: string }> {
+  if (getPaymentMode() !== "demo") {
+    return {
+      success: false,
+      error: "La simulación de pago no está habilitada.",
+    };
+  }
+  if (
+    typeof orderId !== "string" ||
+    (outcome !== "approved" && outcome !== "rejected")
+  ) {
+    return { success: false, error: "La solicitud de pago no es válida." };
+  }
+
+  const session = await getSession();
+  if (!session || session.role !== "BUYER") {
+    return {
+      success: false,
+      error: "Debes iniciar sesión como comprador.",
+    };
+  }
+
+  const buyer = await prisma.user.findUnique({
+    where: { id: session.userId },
+    select: { role: true },
+  });
+  if (buyer?.role !== "BUYER") {
+    return {
+      success: false,
+      error: "Debes iniciar sesión como comprador.",
+    };
+  }
+
+  const order = await prisma.order.findFirst({
+    where: { id: orderId, buyerId: session.userId },
+    select: { id: true, status: true },
+  });
+  if (!order) {
+    return { success: false, error: "No se encontró el pedido." };
+  }
+  if (order.status !== "PENDING") {
+    return { success: false, error: "El pedido ya no está pendiente." };
+  }
+
+  if (outcome === "approved") {
+    const confirmed = await confirmarPedido(order.id, {
+      paymentMethod: "Demostración",
+      mpPaymentStatus: "approved",
+    });
+    if (!confirmed) {
+      return { success: false, error: "El pedido ya no está pendiente." };
+    }
+  } else {
+    const updated = await prisma.order.updateMany({
+      where: {
+        id: order.id,
+        buyerId: session.userId,
+        status: "PENDING",
+      },
+      data: {
+        paymentMethod: "Demostración",
+        mpPaymentStatus: "rejected",
+      },
+    });
+    if (updated.count === 0) {
+      return { success: false, error: "El pedido ya no está pendiente." };
+    }
+  }
+
+  revalidatePath(`/pedido/${order.id}/resultado`);
+  return { success: true };
 }

@@ -8,6 +8,7 @@ import {
   getMercadoPagoOrderClient,
   getMercadoPagoPaymentClient,
 } from "@/lib/mercadopago";
+import { confirmarPedido } from "@/lib/orders";
 
 type VerifiedPayment = {
   id: string;
@@ -31,73 +32,6 @@ async function updatePendingPaymentStatus(
   await prisma.order.updateMany({
     where: { id: orderId, status: "PENDING" },
     data: { mpPaymentStatus: status },
-  });
-}
-
-async function confirmPayment(orderId: string, paymentId: string) {
-  await prisma.$transaction(async (transaction) => {
-    const updated = await transaction.order.updateMany({
-      where: { id: orderId, status: "PENDING" },
-      data: {
-        status: "PAYMENT_CONFIRMED",
-        mpPaymentId: paymentId,
-        mpPaymentStatus: "approved",
-      },
-    });
-    if (updated.count === 0) return;
-
-    const order = await transaction.order.findUniqueOrThrow({
-      where: { id: orderId },
-      select: { buyerId: true, orderNumber: true },
-    });
-    const items = await transaction.orderItem.findMany({
-      where: { orderId },
-      select: {
-        productId: true,
-        quantity: true,
-        product: { select: { companyId: true } },
-      },
-    });
-
-    for (const item of items) {
-      const stockUpdate = await transaction.product.updateMany({
-        where: {
-          id: item.productId,
-          stock: { gte: item.quantity },
-        },
-        data: { stock: { decrement: item.quantity } },
-      });
-      if (stockUpdate.count !== 1) {
-        throw new Error(
-          `Stock insuficiente para el producto ${item.productId} del pedido ${orderId}.`,
-        );
-      }
-    }
-
-    await transaction.cartItem.deleteMany({
-      where: { cart: { userId: order.buyerId } },
-    });
-
-    const providerCompanyIds = [...new Set(items.map((item) => item.product.companyId))];
-    if (providerCompanyIds.length === 0) return;
-
-    const providers = await transaction.user.findMany({
-      where: {
-        companyId: { in: providerCompanyIds },
-        role: "SELLER",
-      },
-      select: { id: true },
-    });
-    if (providers.length === 0) return;
-
-    await transaction.notification.createMany({
-      data: providers.map((provider) => ({
-        userId: provider.id,
-        title: "Nuevo pedido pagado",
-        message: `El pedido ${order.orderNumber} fue pagado y está listo para procesarse.`,
-        link: "/dashboard",
-      })),
-    });
   });
 }
 
@@ -246,7 +180,10 @@ export async function POST(request: NextRequest) {
       (payment) => payment.status === "approved",
     );
     if (approvedPayment) {
-      await confirmPayment(localOrderId, approvedPayment.id);
+      await confirmarPedido(localOrderId, {
+        mpPaymentId: approvedPayment.id,
+        mpPaymentStatus: "approved",
+      });
       return NextResponse.json({ received: true });
     }
 
